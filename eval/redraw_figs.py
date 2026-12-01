@@ -141,7 +141,7 @@ for c, m in MT.items():
 
 # 点簇上方拥挤，不逐一引线：簇内三组各给一行说明，非支配点单独一行
 s.append(txt(X(0) + 11, Y(.854) + 5, 'Ours', FS_LAB, RED, 'start', True))
-s.append(txt(X(.045) + 6, Y(.683), 'C4 / C5 / C7: BMC with a contract, 68% ceiling',
+s.append(txt(X(.045) + 6, Y(.683), 'C4 / C5 BMC, C7 manual contract: 68-69%',
              FS_LAB, GREY, 'start'))
 s.append(txt(X(.045) + 6, Y(.600), 'Non-dominated:  Ours 0.0 / 85.4  \u00b7  '
              'C7-AI 5.1 / 98.8  \u00b7  L5-Qwen 5.5 / 100', FS_LAB, '#333333', 'start'))

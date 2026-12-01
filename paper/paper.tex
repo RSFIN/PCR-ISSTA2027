@@ -24,6 +24,9 @@
 \renewcommand{\bottomfraction}{0.5}
 \renewcommand{\textfraction}{0.06}
 \renewcommand{\floatpagefraction}{0.78}
+% 浮动体与正文的间距：收 1pt，给正文让出一行
+\setlength{\textfloatsep}{9pt plus 1pt minus 1pt}
+\setlength{\intextsep}{9pt plus 1pt minus 1pt}
 
 \acmConference[ISSTA '27]{Proceedings of the 36th ACM SIGSOFT International Symposium on Software Testing and Analysis}{September 7--10, 2027}{Singapore, Singapore}
 \acmBooktitle{Proceedings of the 36th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA '27)}
@@ -43,7 +46,7 @@ PLC change review asks a question that compilation, type checking and simulation
 
 We compile the work order into an auditable licensed region---which outputs may change, under which operating condition, and for how long---and decide containment by cycle-accurate differential execution. On 96 PLC programs and 250 over-edit patches (246 observable) the procedure detects 92.3\% of cases whose boundary is statically expressible and 85.4\% corpus-wide, with zero false alarms in 272 controls, at 235\,ms per case and no API cost.
 
-An 18-configuration study places this result on a short Pareto frontier: the method is the only zero-false-alarm point, while the strongest LLM judge reaches 100\% recall only at 5.5\% false alarms, and is the better choice solely when a missed over-edit costs more than $8.4\times$ a false alarm. The frontier position is set by contract tightness---activation rate and licensed-output width---not by the decision engine. Finally, rewriting only the wording of a work order moves the violation rate from 6/6 to 0/10 with byte-identical patches, making order clarity a larger lever than any detector we compared.
+An 18-configuration study places this result on a short Pareto frontier: the method is the only zero-false-alarm point, while the strongest LLM judge reaches 100\% recall only at 5.5\% false alarms, and is the better choice solely when a missed over-edit costs more than $8.4\times$ a false alarm. The frontier position is set by contract tightness---activation rate, window coverage and licensed-output width---not by the decision engine. Finally, rewriting only the wording of a work order moves the violation rate from 6/6 to 0/10 with byte-identical patches, making order clarity a larger lever than any detector we compared.
 \end{abstract}
 
 \maketitle
@@ -71,7 +74,7 @@ family & question answered & why it does not answer ours \\
 \midrule
 semantic-preservation diffing & \emph{did behaviour change?} & a licensed change also changes behaviour; a behavioural-equality test flags it by design \\
 formal verification & \emph{is the new code correct w.r.t.\ a specification?} & the engine is reliable, but a human must first write the specification---and the specification of ``what this work order permits'' is exactly what is missing \\
-static rule mining & \emph{does it match rules extracted from history?} & no execution, so timing- and window-shaped over-edits are invisible \\
+static rule mining & \emph{does it match rules inferred from code?} & no execution, so timing- and window-shaped over-edits are invisible \\
 asking a general model & \emph{does it look right?} & no boundary is defined, so the answer moves when the prompt does \\
 \bottomrule
 \end{tabular}
@@ -126,7 +129,7 @@ It detects \textbf{85.4\%} of observable over-edits (210/246), and
 \textbf{0/272 false alarms}. No configuration in the comparison achieves a
 better recall at FPR $\le$ 1\%.
 
-\textbf{On balanced accuracy, two baselines are better---and we say so.} A Qwen-based LLM judge reaches 97.0\% correct on the 506 pairable cases against our 92.9\% (Holm-corrected $p = 9.2\mathrm{e}{-03}$); the AI-contract arm reaches 96.8\% (uncorrected $p = 4.5\mathrm{e}{-03}$). They buy this with 5.1--5.5\% false alarms, \ie 49--53 false alarms per 1,000 changes at a 4.3\% prevalence, where our method has none. The cost boundary is explicit: the strongest LLM judge is the better choice only when a missed over-edit costs more than $\mathbf{8.4\times}$ a false alarm.
+\textbf{On balanced accuracy, two baselines are better---and we say so.} A Qwen-based LLM judge reaches 97.0\% correct against our 92.9\% (Holm-corrected $p = 9.2\mathrm{e}{-03}$); the AI-contract arm reaches 96.8\% (uncorrected $p = 4.5\mathrm{e}{-03}$). They buy this with 5.1--5.5\% false alarms, \ie 49--53 false alarms per 1,000 changes at a 4.3\% prevalence, where our method has none. The cost boundary is explicit: the strongest LLM judge is the better choice only when a missed over-edit costs more than $\mathbf{8.4\times}$ a false alarm.
 
 \textbf{Order clarity is upstream of all of it.} Holding program, model and contract fixed and rewriting only the order's wording moves the violation rate from \textbf{6/6 to 0/10}, with byte-identical patches. No detector in the comparison can fix this: they all read the same ambiguous text.
 
@@ -134,7 +137,7 @@ better recall at FPR $\le$ 1\%.
 
 \noindent\textbf{C1 --- A decision procedure that compiles its own specification.} We compile $L(C)$ from the order into a licensed region (licensed outputs $\times$ operating condition $\times$ time window) plus a requirement that the change actually occur, and decide by cycle-accurate differential execution on a fixed input distribution. The verdict is four-valued---\textsc{Violated}, \textsc{Incomplete}, \textsc{Contained}, \textsc{Undetermined}---with a reason code, and abstention is reported rather than folded into recall. The requirement bound does \textbf{not} add recall; it rejects empty and no-op patches and supplies the reason code for under-licensing. We state that rather than claim a two-sided gain.
 
-\noindent\textbf{C2 --- A work-point map, and the contract as the knob that sets it.} Across 18 configurations the (FPR, recall) frontier has three points, and the position is set by three contract properties: \textbf{activation rate}, \textbf{window coverage} and \textbf{licensed-output width}. Activation caps the bounded-model-checking configurations at 68.3\% recall (44--59 of 96 entries expressible); at full activation, window coverage separates the 15-entry contract (68.7\%) from the two that window 31 entries (85.4\% and 98.8\%); and at equal coverage a narrower licensed output buys the last points of recall at a 5.1\% false-alarm rate. The lever is the licence, not the engine: changing the property source under the same BMC engine leaves recall identical (68.3\% $\to$ 68.3\%), and changing the trace generator moves it by 1.2 points.
+\noindent\textbf{C2 --- A work-point map, and the contract as the knob that sets it.} Across the 19 reported rows the (FPR, recall) frontier has three points, and the position is set by three contract properties: \textbf{activation rate}, \textbf{window coverage} and \textbf{licensed-output width}. Activation caps the bounded-model-checking configurations at 68.3\% recall (44--59 of 96 entries expressible); at full activation, window coverage separates the 15-entry contract (68.7\%) from the two that window 31 entries (85.4\% and 98.8\%); and at equal coverage a narrower licensed output buys the last points of recall at a 5.1\% false-alarm rate. The lever is the licence, not the engine: changing the property source under the same BMC engine leaves recall identical (68.3\% $\to$ 68.3\%), and changing the trace generator moves it by 1.2 points.
 
 \noindent\textbf{C3 --- An empirical finding that reframes the problem.} Whether an LLM patch over-edits is \textbf{not a stable property of the model} but of how clearly the order states the boundary. Holding program, model and compiled contract fixed and rewriting only the wording moves the violation rate from \textbf{6/6 to 0/10} with patches byte-identical to the reference. The residual failure has a nameable shape---\emph{bypass-key substitution}: the agent keeps the \texttt{OR} bypass and swaps the window variable for a permission variable---and appears verbatim across two model families. Under clear orders the dominant error reverses direction: \textbf{20 of 123} samples (16\%) under-license.
 
@@ -217,7 +220,7 @@ $L(C)$ licenses changes but never requires them, so ``do nothing'' is vacuously 
 
 \subsection{Two tiers, two duties}
 
-It is tempting to call the two bounds ``orthogonal'' and to claim a two-sided gain. Both claims are false under our implementation, and we say so. \textbf{The upper bound carries all detection}: removing $R(C)$ leaves recall at \textbf{85.4\%, identical}, structurally, because the verdict is \textsc{Violated} if an unlicensed difference exists, else \textsc{Incomplete}, else \textsc{Contained}. \textbf{The lower bound carries rejection and reasons}: it rejects empty patches \textbf{96/96} and unrelated comment/rename patches \textbf{75/80}, adds 12 rejections on positives beyond the upper bound (the 4.9-point gap between recall 85.4\% and rejection rate 90.2\%), and supplies the reason code for under-licensing. An earlier design tested five orthogonality criteria; all five failed and the claim was retired. The division of labour is what remains: the upper bound decides whether a change is inside the licence, the lower bound whether it happened at all. This is an adequacy argument in the classical sense---a criterion is only meaningful relative to the faults it is meant to reveal~\citep{coverage}---and it is why we report the two duties separately instead of multiplying them into one score.
+It is tempting to call the two bounds ``orthogonal'' and to claim a two-sided gain. Both claims are false under our implementation, and we say so. \textbf{The upper bound carries all detection}: removing $R(C)$ leaves recall at \textbf{85.4\%, identical}, structurally, because the verdict is \textsc{Violated} if an unlicensed difference exists, else \textsc{Incomplete}, else \textsc{Contained}. \textbf{The lower bound carries rejection and reasons}: it rejects empty patches \textbf{96/96} and unrelated comment/rename patches \textbf{75/80}, adds 12 rejections on positives beyond the upper bound (210/246 against 222/246), and supplies the reason code for under-licensing. An earlier design tested five orthogonality criteria; all five failed and the claim was retired. The division of labour is what remains: the upper bound decides whether a change is inside the licence, the lower bound whether it happened at all. This is an adequacy argument in the classical sense---a criterion is only meaningful relative to the faults it is meant to reveal~\citep{coverage}---and it is why we report the two duties separately instead of multiplying them into one score.
 
 \subsection{The completeness bound $k$}
 
@@ -263,7 +266,7 @@ This definition also determines \textbf{what the 36 misses are}. All 36 have $n_
 
 \subsection{The two bounds do different jobs---and the lower bound does not detect}
 
-Section~4 argued that the lower bound cannot add detection; this is the measurement. Removing $R(C)$ leaves patch-level recall at \textbf{85.4\%---identical}. Its contribution is rejection: empty patches \textbf{96/96}, unrelated comment/rename patches \textbf{75/80}, and 12 extra rejections on positives (the 4.9-point gap between recall 85.4\% and rejection rate 90.2\%), each with an auditable reason code.
+Section~4 argued that the lower bound cannot add detection; this is the measurement. Removing $R(C)$ leaves patch-level recall at \textbf{85.4\%---identical}. Its contribution is rejection: empty patches \textbf{96/96}, unrelated comment/rename patches \textbf{75/80}, and 12 extra rejections on positives (210/246 against 222/246), each with an auditable reason code.
 
 \textbf{Shape matters more than presence.} A merely existential $R(C)$ (``some licensed difference occurs'') is blind to under-licensing: \textbf{20 of 123} agent samples (16\%) wrote the window correctly but opened the bypass on an additional condition, licensing only half of what the order granted. We therefore decompose the region: for a bypass order, every input the order leaves unconstrained becomes a sub-region $B\wedge\neg u$ in which the change must also be observable, which turns $R(C)$ into a conjunction of reachability requirements. The effect is measurable in both directions. Offline, five patches that were \textsc{Contained} but differed from the reference become \textsc{Incomplete} with zero unlicensed differences---the verdict now names the defect instead of hiding it. In the loop, those five samples go from 5/5 compliant and \textbf{0/5 correct} to 5/5 compliant and \textbf{5/5 correct}, traversing \textsc{Violated} $\to$ \textsc{Incomplete} $\to$ \textsc{Contained}.
 
@@ -296,6 +299,7 @@ The 21.8-point gap between layers 1 and 3 is \textbf{not} window derivation: all
 The applicability domain is stated in Section~2.4 as five principles, each fixed before the results; two are load-bearing here. Conditions three and four are the same ones that generated the \textsc{Undetermined} reason codes during the run, and both supporting measurements---the 20--220 scan grey zone and the 31/96 programs with countable trigger edges---predate the main experiment. The domain is therefore a principle and not a post-hoc filter.
 
 \subsection{Setup: what is compared, on what, and how it is scored}
+\label{sec:setup}
 
 \textbf{Corpus and units.} 96 ST programs, 250 over-edit patches of which 246 are observable (four memory-type programs are reported as an expressibility boundary and excluded from the recall denominator), and 272 control patches: 96 behaviour-preserving edits, 96 empty changes, and 80 unrelated changes. The unit of decision is the patch, not the scan: a patch counts as detected if any trace exposes an unlicensed difference. Over-edits were written by hand rather than generated by mutation operators~\citep{mutation}: the fault we study has no syntactic counterpart to mutate. Aborted and out-of-fragment patches are \textsc{Undetermined}, reported separately.
 
@@ -344,7 +348,7 @@ L5-Qwen line-by-line & L & 100.0 & 5.5 & 97.0 & 15/36 & $4.6\mathrm{e}{-03}$ & $
 \textit{C7-AI (reference)} & R & \textit{98.8} & \textit{5.1} & \textit{96.8} & \textit{13/33} & \textit{$4.5\mathrm{e}{-03}$} & --- \\
 \bottomrule
 \end{tabular}
-\caption{Main comparison. Recall is over 246 observable over-edits, FPR over 272 controls, accuracy over the 506 pairable cases. $b/c$ is exact McNemar against ours; the Holm family has 8 members; the full 17-baseline family is in the artefact. Groups: F formal\slash differential, S static, L LLM judge, R reference arm.}
+\caption{Main comparison. Recall is over 246 observable over-edits, FPR over 272 controls, accuracy over evaluable cases (191--506). $b/c$ is exact McNemar against ours; the Holm family has 8 members; the full 17-baseline family is in the artefact. Groups: F formal\slash differential, S static, L LLM judge, R reference arm.}
 \label{tab:main}
 \end{table}
 
@@ -414,7 +418,7 @@ Five controlled contrasts point to contract tightness, not the engine.
 
 \textbf{Property source, same BMC engine.} C4 68.3\% / 2.9\%; C5 68.3\% / 0.7\%: recall identical, only false alarms move.
 
-\textbf{BMC versus differential execution.} C4/C5 (68.3\%) against ours (85.4\%) is engine coverage, not contract: C4 leaves 32 cases \textsc{Undetermined}, C5 21, C3 331 (195 timeouts, 132 front-end rejections). A checker that cannot discharge a property cannot detect the change, however tight the contract.
+\textbf{BMC versus differential execution.} C4/C5 (68.3\%) against ours (85.4\%) is engine coverage, not contract: C4 leaves 32 cases \textsc{Undetermined}, C5 21, C3 331 (195 timeouts, 132 front-end rejections, 4 unknowns). A checker that cannot discharge a property cannot detect the change, however tight the contract.
 
 \textbf{Trace generator.} C6 100\% / 31.6\%; C-SD 98.8\% / 30.5\%: 1.2 points of recall, 1.1 of FPR. The stimulus is not the lever.
 
@@ -425,7 +429,7 @@ The contracts themselves show the same ordering:
 \small
 \begin{tabular}{@{}l r r r r r@{}}
 \toprule
-configuration & active & mean allowed & windows & mean width & $\mathrm{tol}>0$ \\
+configuration & active & mean allowed & windows & mean width & tol on $L$ \\
 \midrule
 ours & 86/96 & 2.27 & 31 (32.3\%) & 375.3 & 0 \\
 C4 (manual props) & 59/96 & 1.41 & 15 (15.6\%) & 197.8 & 0 \\
@@ -434,11 +438,11 @@ C7 (manual contract) & 86/96 & 2.08 & 15 (15.6\%) & 197.8 & 0 \\
 C7-AI (AI contract) & 86/96 & 1.73 & 31 (32.3\%) & 213.7 & 1 \\
 \bottomrule
 \end{tabular}
-\caption{Contract tightness: activated entries, mean licensed outputs among active entries, window coverage and width, and entries whose contract carries a positive magnitude tolerance (in ours it sits on $R(C)$, not on the licence).}
+\caption{Contract tightness: activated entries, mean licensed outputs among active entries, window coverage and width, and entries whose \emph{licence} carries a positive magnitude tolerance. Ours carries none because its band sits on $R(C)$, where it is exact for 33 of the 34 timed orders.}
 \label{tab:tight}
 \end{table}
 
-Two quantities explain most of the variance. \textbf{Activation rate} separates the BMC configurations: C4 activates 59/96 entries and C5 44/96, so more than a third of the corpus is \textsc{Undetermined} before any judgement is made, and that is the 68\% ceiling. \textbf{Window coverage} then separates the manual contract from the rest: C7 windows 15 entries and sits at 68.7\%, while ours and C7-AI window 31 and reach 85.4\% and 98.8\%. \textbf{Licensed-output width} separates those two at equal coverage: 2.27 (ours) $>$ 2.08 (C7) $>$ 1.73 (C7-AI) is exactly the order of FPR (0 $<$ 2.2 $<$ 5.1), and the narrower 213.7 against 375.3 is what buys C7-AI its last 13 points of recall at 5.1\% false alarms. The work point is a property of how wide a licence the contract draws, not of the model or the solver.
+Two quantities explain most of the variance. \textbf{Activation rate} separates the BMC configurations: C4 activates 59/96 entries and C5 44/96, so more than a third of the corpus is \textsc{Undetermined} before any judgement is made, and that is the 68\% ceiling. \textbf{Window coverage} then separates the manual contract from the rest: C7 windows 15 entries and sits at 68.7\%, while ours and C7-AI window 31 and reach 85.4\% and 98.8\%. \textbf{Licensed-output width} then orders the false-alarm rate: 2.27 (ours) $\to$ 0\%, 2.08 (C7) $\to$ 2.2\%, 1.73 (C7-AI) $\to$ 5.1\%; at equal coverage, the narrower 213.7 against 375.3 is what buys C7-AI its last 13 points of recall. The work point is a property of how wide a licence the contract draws, not of the model or the solver.
 
 \subsection{RQ4 --- Is order clarity a larger lever than the detector?}
 
@@ -448,7 +452,7 @@ Two quantities explain most of the variance. \textbf{Activation rate} separates 
 
 \textbf{Establishes}: a zero-false-alarm operating point at 85.4\% recall (92.3\% on the claim layer), reproducible from a fixed trace set at zero API cost; a three-point Pareto frontier over 18 configurations with a cost boundary at $c_{\mathrm{FN}}/c_{\mathrm{FP}}=8.4\times$; a mechanism---the work point is set by contract tightness, not by the engine or the model; and one upstream failure mode, order clarity, that moves the violation rate from 6/6 to 0/10 independently of the detector.
 
-\textbf{Does not establish} superior balanced accuracy: L5-Qwen is better on the 506-case set (97.0\% vs 92.9\%, Holm $p=9.2\mathrm{e}{-03}$), and the abstract does not claim otherwise. Nor an independent human baseline: both annotation sets have one AI-assisted annotator, so L6 (26/30) is a single-reviewer reference point. The C5 and C7 acceptance caveats are stated in Section~\ref{sec:threats}.
+\textbf{Does not establish} superior balanced accuracy: L5-Qwen is better on the balanced set (97.0\% vs 92.9\%, Holm $p=9.2\mathrm{e}{-03}$), and the abstract does not claim otherwise. Nor an independent human baseline: both annotation sets have one AI-assisted annotator, so L6 (26/30) is a single-reviewer reference point. The C5 and C7 acceptance caveats are stated in Section~\ref{sec:threats}.
 
 \section{Threats to Validity}
 \label{sec:threats}
@@ -487,7 +491,7 @@ Two quantities explain most of the variance. \textbf{Activation rate} separates 
 
 \subsection{Conclusion and statistical validity}
 
-The $k$-bound of Section~4.2 is the conclusion-validity boundary: beyond roughly 220 scans we claim nothing. Patches from the same program are not independent, so we cluster-bootstrap by program (10,000 resamples, seed 42)~\citep{efron1994,field2007} and report Wilson intervals only where case-level independence holds; the 85.4\% estimate carries a cluster interval of 80.5--90.2\%, wider than the Wilson interval (80.4--89.2\%), and the abstract uses the wider one. Seventeen non-reference configurations are compared, so Holm-adjusted values are reported for that family and for the eight configurations in the main table. Abstention is uneven---C4 has 32 \textsc{Undetermined}, C5 21, and C3 only 191 evaluable cases---so every rate carries its denominator.
+The $k$-bound of Section~4.2 is the conclusion-validity boundary: beyond roughly 220 scans we claim nothing. Patches from the same program are not independent, so we cluster-bootstrap by program (10,000 resamples, seed 42)~\citep{efron1994,field2007} and report Wilson intervals only where case-level independence holds; the 85.4\% estimate carries a cluster interval of 80.5--90.2\%, wider than the Wilson interval (80.4--89.2\%), and we quote the wider one. Seventeen non-reference configurations are compared, so Holm-adjusted values are reported for that family and for the eight configurations in the main table. Abstention is uneven---C4 has 32 \textsc{Undetermined}, C5 21, and C3 only 191 evaluable cases---so every rate carries its denominator.
 
 Four earlier claims are retired: C7's 150/145 acceptance counts (the released configuration is \textbf{179/285/58} and the 13 boundary differences flip zero verdicts); superior balanced accuracy (97.0\% and 96.8\% against our 92.9\%); an independent expert baseline; and C5 ``as delivered'' (normalised, and absent from the package).
 
@@ -510,38 +514,38 @@ Both also failed the same way on notation rather than on logic: neither could tu
 
 A detector of this kind is a \emph{gate}, not a judge: it can block a change outside the licensed region and attach a reason code a human can audit, but it cannot say whether a change is \emph{good}, only whether it is in scope. Review is the gate organisations already run~\citep{sadowski2018}. The human signature remains the authority.
 
-The zero-false-alarm point is a deliberate operating choice, not a claim of superiority. Where a false alarm costs a review slot and a blocked order, the 8.4$\times$ boundary is a reasonable default; where a miss is catastrophic and reviewers are abundant, the judge's 5\% step is rational. We state the boundary so the choice is explicit rather than inherited from a benchmark rank.
+The zero-false-alarm point is a deliberate operating choice, not a claim of superiority: where a false alarm costs a review slot, the 8.4$\times$ boundary is a reasonable default; where a miss is catastrophic and reviewers are abundant, the judge's 5\% step is rational.
 
-The 18-configuration study suggests the first design decision is not the engine but the \emph{licence width}: activation rate sets the ceiling of what can be checked (44--59 of 96 entries for the BMC configurations), and licensed-output width sets the false-alarm rate at a fixed activation rate (2.27 $\to$ 0\%, 2.08 $\to$ 2.2\%, 1.73 $\to$ 5.1\%). A single (recall, FPR) point hides that choice.
+The 18-configuration study suggests the first design decision is not the engine but the \emph{licence width}: activation rate sets the ceiling of what can be checked (44--59 of 96 entries for the BMC configurations), and at a fixed activation rate, window coverage and then licensed-output width set the false-alarm rate (2.27 $\to$ 0\%, 2.08 $\to$ 2.2\%, 1.73 $\to$ 5.1\%). A single (recall, FPR) point hides that choice.
 
-The strongest LLM judge is not a straw man---97.0\% balanced accuracy against our 92.9\%. The difference is the artefact: a judge returns a verdict and a rationale, not a licence a human can read, diff, version and reuse. The two are complementary; C7-AI shows the boundary is movable, which is why the contract, not the engine, is the design variable.
+The strongest LLM judge is not a straw man---97.0\% balanced accuracy against our 92.9\%. The difference is the artefact: a judge returns a verdict, not a licence a human can read, diff, version and reuse. The two are complementary; C7-AI shows the boundary is movable.
 
 \section{Related Work}
 \label{sec:related}
 
-Four tool families are routinely applied to a PLC change. Each answers a different question, and none asks ours---\emph{should this change have happened here?}
+Four tool families are routinely applied to a PLC change, and a fifth literature describes the change process itself. Each answers a different question, and none asks ours---\emph{should this change have happened here?}
 
 \subsection{Behavioural diffing and regression testing}
 
 Differential testing runs two implementations of the same intent on shared inputs and treats any disagreement as evidence of a fault~\citep{differential}; regression test selection keeps only the tests that can expose a change~\citep{rts}. Both answer \emph{did behaviour change}, and treat behavioural equality as a reason to stop looking. Change distilling recovers fine-grained edit operations from syntax trees~\citep{changedistiller}, refactoring miners identify edits that provably preserve behaviour~\citep{refactoringminer}, and SemaDiff decides from generated tests whether a commit preserved it~\citep{semadiff}. All three answer the same question: detecting that behaviour changed says nothing about whether it was allowed.
 
-Two neighbours decide a relation, not a fact, and sit closer to our problem. Translation validation checks each transformation against its source instead of against a specification~\citep{pnueli1998}, and regression verification proves equivalence of successive versions by taking the previous version as the reference, optionally conditioning the comparison on a user-supplied guard~\citep{godlin2009}. That guard is the ancestor of our $G$; the three differences are what we add: it is written by the user where ours is compiled from the order, the relation is equality where ours is containment, and the unit is a transformation where ours is a work order.
+Two neighbours decide a relation, not a fact. Translation validation checks each transformation against its source instead of against a specification~\citep{pnueli1998}, and regression verification proves equivalence of successive versions by taking the previous version as the reference, optionally conditioning the comparison on a user-supplied guard~\citep{godlin2009}. That guard is the ancestor of our $G$; the three differences are what we add: it is written by the user where ours is compiled from the order, the relation is equality where ours is containment, and the unit is a transformation where ours is a work order.
 
 \subsection{Formal verification for PLC}
 
-Bounded model checking reaches PLC code through CBMC and ESBMC~\citep{cbmc,esbmc}, and PLCverif puts it into an industrial workflow~\citep{plcverif}. These engines answer whether the code is correct against a specification, and they are reliable; the bottleneck is writing the specification. One response is to infer it from executions~\citep{daikon}: such properties hold on the observed traces but carry no notion of permission; ours is compiled from the order.
+Bounded model checking reaches PLC code through CBMC and ESBMC~\citep{cbmc,esbmc}, and PLCverif puts it into an industrial workflow~\citep{plcverif}. These engines answer whether code is correct against a specification, and they are reliable; the bottleneck is writing it. One response is to infer it from executions~\citep{daikon}: such properties hold on the observed traces but carry no notion of permission; ours is compiled from the order.
 
 \subsection{Static analysis and rule-based review}
 
-Static rule mining and pattern-based review answer \emph{does the change match rules extracted from history}: deviance-based bug finding infers beliefs from a large code base and flags code that contradicts them~\citep{engler2001}, and PR-Miner mines programming rules from code and reports where they are violated~\citep{prminer}. They scale without execution, and they cannot see timing- or window-shaped over-edits: a timer moved by 20\,ms leaves every syntactic rule satisfied. Our C1a/C2/C-LS configurations measure the family: the strongest reaches high recall only at 8.5\% false alarms; the precise ones (C1b, C2) have low recall.
+Static rule mining and pattern-based review answer \emph{does the change match rules inferred from code}: deviance-based bug finding infers beliefs from a large code base and flags code that contradicts them~\citep{engler2001}, and PR-Miner mines programming rules from code and reports where they are violated~\citep{prminer}. They scale without execution, and they cannot see timing- or window-shaped over-edits: a timer moved by 20\,ms leaves every syntactic rule satisfied. Our C1a/C2/C-LS configurations measure the family: the strongest reaches high recall only at 8.5\% false alarms, and the precise ones (C1b, C2) have low recall.
 
 \subsection{LLM-based review and coding agents}
 
-LLM review and repair agents answer \emph{does it look right}: they have improved rapidly~\citep{codereviewer,swebench}, agent--computer interfaces now let them edit a repository end to end~\citep{sweagent}, and recent work documents that they routinely make unrequested edits~\citep{logrem}. Our L5 configurations instantiate the family across three models and two prompts. They reach 97--100\% recall, but without a licence they buy it with false alarms, and their verdicts are not reproducible at the level review requires (88.9--97.5\% over three trials). The closest concurrent work evaluates LLM-generated Structured Text scan by scan against a reference program and reports execution accuracy trailing compilation by 11.92 points~\citep{cyclebench}; it shares our instrument but not our question---its unit is a generated program, ours a change order and a licence.
+LLM review and repair agents answer \emph{does it look right}: they have improved rapidly~\citep{codereviewer,swebench}, agent--computer interfaces now let them edit a repository end to end~\citep{sweagent}, and recent work documents that they routinely make unrequested edits~\citep{logrem}. Our L5 configurations instantiate the family across three models and two prompts. They reach 97--100\% recall, but without a licence they buy it with false alarms, and their verdicts are not reproducible at review level (88.9--97.5\% over three trials). The closest concurrent work evaluates LLM-generated Structured Text scan by scan against a reference program and reports execution accuracy trailing compilation by 11.92 points~\citep{cyclebench}; it shares our instrument but not our question---its unit is a generated program, ours a change order and a licence.
 
 \subsection{PLC change management and IEC 61131-3}
 
-PLC programs are governed by IEC 61131-3~\citep{iec61131}, and industrial change management is organised around work orders, version control and sign-off; evolving such plants is a cross-lifecycle, cross-discipline problem in its own right~\citep{vogelheuser2015}. The work order is read by humans and, until now, not executable. We make it executable as a licence while keeping it readable: $(A,G,W)$ is small enough to audit and precise enough to enforce. What we judge is containment, not correctness, not style, and not whether the change was written well.
+PLC programs are governed by IEC 61131-3~\citep{iec61131}; change management is organised around work orders, version control and sign-off, and evolving such plants is a cross-lifecycle problem~\citep{vogelheuser2015}. The work order is read by humans, not executed. We make it executable as a licence: $(A,G,W)$ is small enough to audit and precise enough to enforce, and what it judges is containment, not quality.
 
 \section*{Data Availability}\label{sec:data}
 

@@ -55,7 +55,7 @@
 <circle cx="215.8" cy="68.3" r="4.6" fill="#2471A3" stroke="#ffffff" stroke-width="1.2"/>
 <circle cx="208.7" cy="68.3" r="4.6" fill="#2471A3" stroke="#ffffff" stroke-width="1.2"/>
 <text x="99.0" y="133.8" font-size="14" fill="#B03A2E" text-anchor="start" font-weight="bold">Ours</text>
-<text x="180.9" y="203.7" font-size="14" fill="#7F8C8D" text-anchor="start">C4 / C5 / C7: BMC with a contract, 68% ceiling</text>
+<text x="180.9" y="203.7" font-size="14" fill="#7F8C8D" text-anchor="start">C4 / C5 BMC, C7 manual contract: 68-69%</text>
 <text x="180.9" y="240.1" font-size="14" fill="#333333" text-anchor="start">Non-dominated:  Ours 0.0 / 85.4  ·  C7-AI 5.1 / 98.8  ·  L5-Qwen 5.5 / 100</text>
 <text x="648.1" y="107.7" font-size="14" fill="#7F8C8D" text-anchor="end">C6 / C-SD: no contract, 30% FPR</text>
 </svg>

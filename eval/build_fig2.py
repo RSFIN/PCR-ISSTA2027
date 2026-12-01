@@ -61,7 +61,7 @@ t(x + 27, 193, 'readings', 12.2, RED)
 
 # ---------- 2 契约 ----------
 x = COL[1]
-rows = [('A', 'outputs'), ('G', 'guard'), ('W', 'window'), ('T', 'tolerance')]
+rows = [('A', 'outputs'), ('G', 'guard'), ('W', 'window')]
 for i, (k, v) in enumerate(rows):
     y = 56 + i * 31
     t(x + 16, y + 13, k, 13.0, BLUE, bold=True)
@@ -69,8 +69,9 @@ for i, (k, v) in enumerate(rows):
     if i < 3:
         s.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="0.9"/>'
                  % (x + 14, y + 20, x + CW - 14, y + 20, '#E7ECEF'))
-t(x + 16, 200, 'rules, not an LLM', 12.2, MUTED)
-t(x + 16, 217, '4 typed failure codes', 12.2, MUTED)
+t(x + 16, 152, 'band \u2113\u00b1tol \u2192 R(C)', 12.2, MUTED)
+t(x + 16, 176, 'rules, not an LLM', 12.2, MUTED)
+t(x + 16, 193, '4 typed failure codes', 12.2, MUTED)
 
 # ---------- 3 波形 ----------
 x = COL[2]
@@ -113,7 +114,7 @@ t(x + 12, 225, 'to matiec / OpenPLC', 12.2, GREEN)
 # ---------- 4 判定 ----------
 x = COL[3]
 t(x + 14, 62, 'is each \u0394 inside', 12.2, INK)
-t(x + 14, 79, 'A \u2227 G \u2227 W \u2227 T ?', 12.6, INK)
+t(x + 14, 79, 'A \u2227 G \u2227 W ?', 12.6, INK)
 
 s.append('<rect x="%d" y="92" width="%d" height="32" rx="4" fill="#FBEDEC" stroke="%s" stroke-width="1.2"/>'
          % (x + 14, CW - 28, RED))

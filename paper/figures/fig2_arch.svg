@@ -36,10 +36,9 @@
 <text x="227.0" y="131.0" font-size="13.0" fill="#2E86C1" font-weight="bold" text-anchor="start">W</text>
 <text x="245.0" y="131.0" font-size="12.4" fill="#16202A" text-anchor="start">window</text>
 <line x1="225" y1="138" x2="375" y2="138" stroke="#E7ECEF" stroke-width="0.9"/>
-<text x="227.0" y="162.0" font-size="13.0" fill="#2E86C1" font-weight="bold" text-anchor="start">T</text>
-<text x="245.0" y="162.0" font-size="12.4" fill="#16202A" text-anchor="start">tolerance</text>
-<text x="227.0" y="200.0" font-size="12.2" fill="#6F7B85" text-anchor="start">rules, not an LLM</text>
-<text x="227.0" y="217.0" font-size="12.2" fill="#6F7B85" text-anchor="start">4 typed failure codes</text>
+<text x="227.0" y="152.0" font-size="12.2" fill="#6F7B85" text-anchor="start">band ℓ±tol → R(C)</text>
+<text x="227.0" y="176.0" font-size="12.2" fill="#6F7B85" text-anchor="start">rules, not an LLM</text>
+<text x="227.0" y="193.0" font-size="12.2" fill="#6F7B85" text-anchor="start">4 typed failure codes</text>
 <text x="415.0" y="105.0" font-size="12.2" fill="#16202A" font-style="italic" text-anchor="start">P</text>
 <text x="415.0" y="145.0" font-size="12.2" fill="#16202A" font-style="italic" text-anchor="start">P′</text>
 <polyline points="435,108 469,108 469,92 497,92 497,108 567,108" fill="none" stroke="#16202A" stroke-width="1.7" stroke-linejoin="round"/>
@@ -53,7 +52,7 @@
 <text x="415.0" y="208.0" font-size="12.2" fill="#1E8449" text-anchor="start">2,099 cycles: identical</text>
 <text x="415.0" y="225.0" font-size="12.2" fill="#1E8449" text-anchor="start">to matiec / OpenPLC</text>
 <text x="609.0" y="62.0" font-size="12.2" fill="#16202A" text-anchor="start">is each Δ inside</text>
-<text x="609.0" y="79.0" font-size="12.6" fill="#16202A" text-anchor="start">A ∧ G ∧ W ∧ T ?</text>
+<text x="609.0" y="79.0" font-size="12.6" fill="#16202A" text-anchor="start">A ∧ G ∧ W ?</text>
 <rect x="609" y="92" width="150" height="32" rx="4" fill="#FBEDEC" stroke="#C0392B" stroke-width="1.2"/>
 <text x="619.0" y="113.0" font-size="12.4" fill="#C0392B" font-weight="bold" text-anchor="start">no → VIOLATED</text>
 <rect x="609" y="132" width="150" height="32" rx="4" fill="#EDF6EF" stroke="#1E8449" stroke-width="1.2"/>
