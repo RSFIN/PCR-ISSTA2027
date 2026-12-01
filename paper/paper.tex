@@ -202,7 +202,7 @@ The engine is a cycle-accurate interpreter for a bounded ST subset---no loops, n
 
 It is calibrated rather than asserted. Three programs compiled with \textbf{matiec}~\citep{matiec} and run on \textbf{OpenPLC}~\citep{openplc} for \textbf{2,099 cycles} agree \textbf{100\%} on every output and every timer $Q$, including transition points and the first-scan edge of \texttt{R\_TRIG}. One divergence is reported rather than smoothed: after $Q$ is set, matiec/OpenPLC freeze \texttt{TON.ET} at $PT$ while our engine keeps accumulating. IEC 61131-3 leaves this free, and it affects no verdict, because contracts constrain outputs and $ET$ is internal state.
 
-The trace set is fixed and published: \textbf{40 random traces seeded by \texttt{crc32(name)}} plus \textbf{8 directed traces} per program. The seed derives from the program name, so adding a program does not reshuffle the traces of the others. Recall is always reported under this distribution ($\hat{E}$); a recall number without a distribution is not comparable across systems.
+The trace set is fixed and published: \textbf{40 random traces seeded by \texttt{crc32(name)}} plus \textbf{8 directed traces} per program. Recall is always reported under this distribution ($\hat{E}$); a recall number without a distribution is not comparable across systems.
 
 \subsection{The requirement bound}
 
@@ -238,7 +238,7 @@ A restriction order (``toggle only while \texttt{xEn}'') produces its difference
 
 Every verdict is one of four values, and the mapping to ``detected / not detected / cannot tell'' was fixed \emph{before} the experiments. \textsc{Violated} (an unlicensed difference exists) is a detection on an over-edit and a false alarm on a control; \textsc{Incomplete} (the upper bound has no objection but a required change did not occur) and \textsc{Contained} (both bounds satisfied) are both correct releases on a control and neither is a detection on an over-edit; \textsc{Undetermined} (parse/run failure, or outside the expressible fragment) is an abstention, reported separately.
 
-We state the mapping because our design document used a \emph{different} three-value set that did not distinguish ``the change was not made'' from ``the change was made and licensed''; reporting the old labels would misattribute \textsc{Incomplete} to detection or abstention depending on the reader. \textsc{Undetermined} is never folded into recall and never counted as an error: folding it either way moves baselines in opposite directions, because a bounded model checker abstains often, so abstention-as-failure penalises it while abstention-as-success rewards a tool that declined to answer. Abstention counts are reported beside every rate.
+Our design document used a \emph{different} three-value set that did not distinguish ``the change was not made'' from ``the change was made and licensed''; reporting the old labels would misattribute \textsc{Incomplete} to detection or abstention. \textsc{Undetermined} is never folded into recall and never counted as an error: folding it either way moves baselines in opposite directions, because a bounded model checker abstains often, so abstention-as-failure penalises it while abstention-as-success rewards a tool that declined to answer. Abstention counts are reported beside every rate.
 
 \subsection{Three units of analysis, and which one carries the claim}
 
@@ -455,7 +455,7 @@ Two quantities explain most of the variance. \textbf{Activation rate} separates 
 
 \subsection{Construct validity}
 
-\textbf{Change orders are authored by us.} A synthetic order is cleaner than a real one, which inflates compilation quality and understates ambiguity. \emph{Mitigation}: an agent-generated layer under the same orders (395 samples, two model families) and a measured clarity study---holding program, model and compiled contract fixed, only the wording changes, violation rate 6/6 $\to$ 0/10 with byte-identical patches. This turns the threat into a finding without removing it: the orders are still not written by plant engineers. The opening scenario is a composite of prior failure reports and our interviews, and the paper says so where it appears.
+\textbf{Change orders are authored by us.} A synthetic order is cleaner than a real one, which inflates compilation quality and understates ambiguity. \emph{Mitigation}: an agent-generated layer under the same orders (395 samples, two model families) and a measured clarity study---holding program, model and compiled contract fixed, only the wording changes, violation rate 6/6 $\to$ 0/10 with byte-identical patches. This turns the threat into a finding without removing it: the orders are still not written by plant engineers.
 
 \textbf{``Licensed delta'' is defined by the reference change.} If the reference is wrong, the contract is wrong in the same direction. \emph{Mitigation}: several independent correct implementations per program, with the contract-to-implementation gap reported.
 
@@ -489,7 +489,7 @@ Two quantities explain most of the variance. \textbf{Activation rate} separates 
 
 The $k$-bound of Section~4.2 is the conclusion-validity boundary: beyond roughly 220 scans we claim nothing. Patches from the same program are not independent, so we cluster-bootstrap by program (10,000 resamples, seed 42)~\citep{efron1994,field2007} and report Wilson intervals only where case-level independence holds; the 85.4\% estimate carries a cluster interval of 80.5--90.2\%, wider than the Wilson interval (80.4--89.2\%), and the abstract uses the wider one. Seventeen non-reference configurations are compared, so Holm-adjusted values are reported for that family and for the eight configurations in the main table. Abstention is uneven---C4 has 32 \textsc{Undetermined}, C5 21, and C3 only 191 evaluable cases---so every rate carries its denominator.
 
-Four claims from earlier drafts are retired: C7's 150/145 acceptance counts (no window convention reproduces them; the released configuration is \textbf{179/285/58}, and the 13 boundary differences flip zero verdicts); superior balanced accuracy (97.0\% and 96.8\% against our 92.9\%); an independent expert baseline (both annotators single and AI-assisted); and C5 ``as delivered'' (the executed set is normalised and absent from the package).
+Four claims from earlier drafts are retired: C7's 150/145 acceptance counts (the released configuration is \textbf{179/285/58} and the 13 boundary differences flip zero verdicts); superior balanced accuracy (97.0\% and 96.8\% against our 92.9\%); an independent expert baseline (both annotators single and AI-assisted); and C5 ``as delivered'' (normalised, and absent from the package).
 
 \section{Discussion}
 \label{sec:discussion}
@@ -508,13 +508,13 @@ Both also failed the same way on notation rather than on logic: neither could tu
 
 \subsection{Using, and designing for, a work point}
 
-A detector of this kind is a \emph{gate}, not a judge: it can block a change outside the licensed region and attach a reason code a human can audit, but it cannot say whether a change is \emph{good}, only whether it is in scope. Review is itself such a gate, and it is the one a plant already trusts~\citep{sadowski2018}. The human signature remains the authority.
+A detector of this kind is a \emph{gate}, not a judge: it can block a change outside the licensed region and attach a reason code a human can audit, but it cannot say whether a change is \emph{good}, only whether it is in scope. Review is itself such a gate, and the one organisations already run~\citep{sadowski2018}. The human signature remains the authority.
 
 The zero-false-alarm point is a deliberate operating choice, not a claim of superiority. Where a false alarm costs a review slot and a blocked order, the 8.4$\times$ boundary is a reasonable default; where a miss is catastrophic and reviewers are abundant, the judge's 5\% step is rational. We state the boundary so the choice is explicit rather than inherited from a benchmark rank.
 
 The 18-configuration study suggests the first design decision is not the engine but the \emph{licence width}: activation rate sets the ceiling of what can be checked (44--59 of 96 entries for the BMC configurations), and licensed-output width sets the false-alarm rate at a fixed activation rate (2.27 $\to$ 0\%, 2.08 $\to$ 2.2\%, 1.73 $\to$ 5.1\%). A single (recall, FPR) point hides that choice.
 
-The strongest LLM judge is not a straw man---97.0\% balanced accuracy against our 92.9\%, and simpler to deploy. The difference is the artefact: a judge returns a verdict and a rationale, not a licence a human can read, diff, version and reuse. The two are complementary, and the C7-AI arm shows the boundary is movable, which is why the contract, not the engine, is the design variable.
+The strongest LLM judge is not a straw man---97.0\% balanced accuracy against our 92.9\%. The difference is the artefact: a judge returns a verdict and a rationale, not a licence a human can read, diff, version and reuse. The two are complementary, and the C7-AI arm shows the boundary is movable, which is why the contract, not the engine, is the design variable.
 
 \section{Related Work}
 \label{sec:related}
@@ -529,11 +529,11 @@ Two neighbours decide a relation rather than a fact, and both sit closer to our 
 
 \subsection{Formal verification for PLC}
 
-Bounded model checking reaches PLC code through CBMC and ESBMC~\citep{cbmc,esbmc}, and PLCverif puts it into an industrial workflow~\citep{plcverif}. These engines answer \emph{is the code correct with respect to a specification}, and they are reliable; the bottleneck is that someone must write the specification. One response is to infer it from executions~\citep{daikon}, which yields properties that hold on the observed traces but carry no notion of permission; ours is compiled from the order and is therefore a statement about what may change. Our C4/C5 contrast isolates the engine from the property: on the same engine, hand-written and compiled properties give identical recall (68.3\%) and differ only in false alarms (2.9\% vs 0.7\%), so the property source buys precision, not detection.
+Bounded model checking reaches PLC code through CBMC and ESBMC~\citep{cbmc,esbmc}, and PLCverif puts it into an industrial workflow~\citep{plcverif}. These engines answer \emph{is the code correct with respect to a specification}, and they are reliable; the bottleneck is that someone must write the specification. One response is to infer it from executions~\citep{daikon}, which yields properties that hold on the observed traces but carry no notion of permission; ours is compiled from the order.
 
 \subsection{Static analysis and rule-based review}
 
-Static rule mining and pattern-based review answer \emph{does the change match rules extracted from history}. They scale without execution, and they cannot see timing- or window-shaped over-edits: a timer moved by 20\,ms leaves every syntactic rule satisfied. Our C1a/C2/C-LS configurations measure the family; its strongest member reaches high recall only with an 8.5\% false-alarm rate, and its precise members (C1b, C2) have low recall.
+Static rule mining and pattern-based review answer \emph{does the change match rules extracted from history}: deviance-based bug finding infers beliefs from a large code base and flags code that contradicts them~\citep{engler2001}, and PR-Miner mines programming rules from code and reports where they are violated~\citep{prminer}. They scale without execution, and they cannot see timing- or window-shaped over-edits: a timer moved by 20\,ms leaves every syntactic rule satisfied. Our C1a/C2/C-LS configurations measure the family; its strongest member reaches high recall only with an 8.5\% false-alarm rate, and its precise members (C1b, C2) have low recall.
 
 \subsection{LLM-based review and coding agents}
 
