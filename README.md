@@ -63,6 +63,8 @@ corpus_auto/            96 programs; each directory holds
 
 eval/                   verdict log, derived tables, figure and table generators
                           rq_runs.jsonl            522 verdicts, one JSON per line
+                          e1_runs.jsonl            522 verdicts x 9 magnitude-band arms
+                          e1_summary.json          E1 recall/FPR per arm and per-case flips
                           rq_cases.tsv             case sheet (arm, spec, patch, label)
                           baselines_verdicts.tsv   522 x 18 verdict matrix
                           baseline_main_table.csv  main table with CIs and p-values
@@ -81,6 +83,11 @@ vendor/oscat/           OSCAT Basic, verbatim, with its own LICENSE
 
 `dispatch/` exists so that a reported verdict can be traced to a particular
 package build: `reproduce.py` verifies both archives byte for byte.
+
+`run_e1.py` is the follow-up experiment on a licence-side magnitude band
+(`E1_design.md`, `E1_magnitude_band.md`): it re-runs the same 522 cases under
+nine arms and writes `eval/e1_runs.jsonl`. It is not part of
+`reproduce.py`; run it directly (~150 s).
 
 ---
 

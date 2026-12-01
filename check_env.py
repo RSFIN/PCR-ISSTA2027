@@ -33,7 +33,12 @@ def stdlib_names():
 
 
 def local_modules():
-    return {fn[:-3] for fn in os.listdir(HERE) if fn.endswith(".py")}
+    """本地模块：仓库根 + eval/（run_e1.py 会把 eval 加进 sys.path）。"""
+    names = {fn[:-3] for fn in os.listdir(HERE) if fn.endswith(".py")}
+    ev = os.path.join(HERE, "eval")
+    if os.path.isdir(ev):
+        names |= {fn[:-3] for fn in os.listdir(ev) if fn.endswith(".py")}
+    return names
 
 
 def all_scripts():
