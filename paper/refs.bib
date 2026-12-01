@@ -1,49 +1,53 @@
+%% References for "Four Lessons from Building a Licence-Based Reviewer for PLC
+%% Change Orders".
+%%
+%% Every entry below was checked against the publisher or arXiv record before
+%% being added; nothing here is reconstructed from memory. Where a field could
+%% not be confirmed it is omitted rather than guessed.
+
+%% ---------------------------------------------------------------- standards
+
+@misc{iec61131,
+  author       = {{International Electrotechnical Commission}},
+  title        = {{IEC} 61131-3:2013, Programmable Controllers---Part 3:
+                  Programming Languages},
+  year         = {2013},
+  howpublished = {Standard}
+}
+
+%% ------------------------------------------------------------------- tools
+
 @misc{oscat,
   key          = {OSCAT},
   title        = {{OSCAT} Basic Library for {IEC} 61131-3},
   howpublished = {\url{https://www.oscat.de/}},
-  year         = {2023},
-  note         = {Open-source function-block library, accessed November 2026}
+  note         = {Open-source function-block library; single-file edition at
+                  \url{https://github.com/PLC-lang/oscat}, retrieved October 2026}
 }
 
 @misc{matiec,
   author       = {de Sousa, M{\'a}rio},
   title        = {{MatIEC}: A Compiler for {IEC} 61131-3 Structured Text},
   howpublished = {\url{https://github.com/beremiz/matiec}},
-  note         = {Accessed November 2026}
+  note         = {Retrieved November 2026}
 }
 
 @inproceedings{openplc,
-  author    = {Alves, Thiago and Buratto, Marcelo and Freitas, Maur{\'i}cio and Bartnik, Viorel},
+  author    = {Alves, Thiago and Buratto, Marcelo and Freitas, Maur{\'i}cio and
+               Bartnik, Viorel},
   title     = {{OpenPLC}: An Open Source Alternative to Automation},
   booktitle = {IEEE Global Humanitarian Technology Conference (GHTC)},
-  year      = {2014},
-  pages     = {585--589}
+  pages     = {585--589},
+  year      = {2014}
 }
 
-@misc{logrem,
-  author        = {Yuan, He Yang and Zhang, Haonan and Wang, Xin and Chen, An Ran and Kim, Kisub and Ding, Zishuo and Li, Zhenhao},
-  title         = {Towards Automatically Pruning Logging Code with Coding Agents: How Far Are We?},
-  year          = {2026},
-  eprint        = {2610.04716},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SE}
-}
-
-@article{changedistiller,
-  author  = {Fluri, Beat and W{\"u}rsch, Michael and Pinzger, Martin and Gall, Harald C.},
-  title   = {Change Distilling: Tree Differencing for Fine-Grained Source Code Change Extraction},
-  journal = {IEEE Transactions on Software Engineering},
-  volume  = {33},
-  number  = {11},
-  pages   = {725--743},
-  year    = {2007}
-}
+%% ------------------------------------------- verification and model checking
 
 @inproceedings{cbmc,
   author    = {Clarke, Edmund and Kroening, Daniel and Lerda, Flavio},
   title     = {A Tool for Checking {ANSI-C} Programs},
-  booktitle = {Tools and Algorithms for the Construction and Analysis of Systems (TACAS)},
+  booktitle = {Tools and Algorithms for the Construction and Analysis of
+               Systems (TACAS)},
   series    = {LNCS},
   volume    = {2988},
   pages     = {168--176},
@@ -61,33 +65,169 @@
 }
 
 @inproceedings{plcverif,
-  author    = {Fernandez Adiego, Borja and Darvas, D{\'a}niel and Vinyals, Enric and Tourneur, Jean-Christophe and Blanc, Christophe},
-  title     = {{PLCverif}: A Tool to Verify {PLC} Programs Based on Model Checking Techniques},
-  booktitle = {International Conference on Accelerator and Large Experimental Physics Control Systems (ICALEPCS)},
-  pages     = {1070--1073},
-  year      = {2015}
+  author    = {Darvas, D{\'a}niel and Blanco Vi{\~n}uela, Enrique and
+               Fern{\'a}ndez Adiego, Borja},
+  title     = {{PLCverif}: A Tool to Verify {PLC} Programs Based on Model
+               Checking Techniques},
+  booktitle = {International Conference on Accelerator and Large Experimental
+               Physics Control Systems (ICALEPCS)},
+  pages     = {911--914},
+  year      = {2015},
+  note      = {CERN, Geneva}
 }
 
+@article{runtimeverif,
+  author  = {Leucker, Martin and Schallhart, Christian},
+  title   = {A Brief Account of Runtime Verification},
+  journal = {Journal of Logic and Algebraic Programming},
+  volume  = {78},
+  number  = {5},
+  pages   = {293--303},
+  year    = {2009}
+}
+
+%% ------------------------------------------------------- testing foundations
+
+@article{oracle,
+  author  = {Barr, Earl T. and Harman, Mark and McMinn, Phil and
+             Shahbaz, Muzammil and Yoo, Shin},
+  title   = {The Oracle Problem in Software Testing: A Survey},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {41},
+  number  = {5},
+  pages   = {507--525},
+  year    = {2015}
+}
+
+@article{coverage,
+  author  = {Zhu, Hong and Hall, Patrick A. V. and May, John H. R.},
+  title   = {Software Unit Test Coverage and Adequacy},
+  journal = {ACM Computing Surveys},
+  volume  = {29},
+  number  = {4},
+  pages   = {366--427},
+  year    = {1997}
+}
+
+@article{mutation,
+  author  = {Jia, Yue and Harman, Mark},
+  title   = {An Analysis and Survey of the Development of Mutation Testing},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {37},
+  number  = {5},
+  pages   = {649--678},
+  year    = {2011}
+}
+
+@article{daikon,
+  author  = {Ernst, Michael D. and Perkins, Jeff H. and Guo, Philip J. and
+             McCamant, Stephen and Pacheco, Carlos and Tschantz, Matthew S. and
+             Xiao, Chen},
+  title   = {The {Daikon} System for Dynamic Detection of Likely Invariants},
+  journal = {Science of Computer Programming},
+  volume  = {69},
+  number  = {1--3},
+  pages   = {35--45},
+  year    = {2007}
+}
+
+@article{dbc,
+  author  = {Meyer, Bertrand},
+  title   = {Applying ``Design by Contract''},
+  journal = {Computer},
+  volume  = {25},
+  number  = {10},
+  pages   = {40--51},
+  year    = {1992}
+}
+
+%% ------------------------------------------------ change and behaviour diffing
+
+@article{changedistiller,
+  author  = {Fluri, Beat and W{\"u}rsch, Michael and Pinzger, Martin and
+             Gall, Harald C.},
+  title   = {Change Distilling: Tree Differencing for Fine-Grained Source Code
+             Change Extraction},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {33},
+  number  = {11},
+  pages   = {725--743},
+  year    = {2007}
+}
+
+@article{differential,
+  author  = {McKeeman, William M.},
+  title   = {Differential Testing for Software},
+  journal = {Digital Technical Journal},
+  volume  = {10},
+  number  = {1},
+  pages   = {100--107},
+  year    = {1998}
+}
+
+@article{rts,
+  author  = {Rothermel, Gregg and Harrold, Mary Jean},
+  title   = {A Safe, Efficient Regression Test Selection Technique},
+  journal = {ACM Transactions on Software Engineering and Methodology},
+  volume  = {6},
+  number  = {2},
+  pages   = {173--210},
+  year    = {1997}
+}
+
+@article{refactoringminer,
+  author  = {Tsantalis, Nikolaos and Ketkar, Ameya and Dig, Danny},
+  title   = {{RefactoringMiner} 2.0},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {48},
+  number  = {3},
+  pages   = {930--950},
+  year    = {2022}
+}
+
+%% -------------------------------------------------------------- LLMs and agents
+
 @inproceedings{codereviewer,
-  author    = {Li, Zhiyu and Lu, Shuai and Guo, Daya and Duan, Nan and Jannu, Shailesh and Jenks, Grant and Majumder, Deep and Green, Jared and Svyatkovskiy, Alexey and Fu, Shengyu and others},
+  author    = {Li, Zhiyu and Lu, Shuai and Guo, Daya and Duan, Nan and
+               Jannu, Shailesh and Jenks, Grant and Majumder, Deep and
+               Green, Jared and Svyatkovskiy, Alexey and Fu, Shengyu and others},
   title     = {Automating Code Review Activities by Large-Scale Pre-training},
-  booktitle = {ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)},
+  booktitle = {ACM Joint European Software Engineering Conference and Symposium
+               on the Foundations of Software Engineering (ESEC/FSE)},
   pages     = {1035--1047},
   year      = {2022}
 }
 
 @inproceedings{swebench,
-  author    = {Jimenez, Carlos E. and Yang, John and Wettig, Alexander and Yao, Shunyu and Pei, Kexin and Press, Ofir and Narasimhan, Karthik},
-  title     = {{SWE-bench}: Can Language Models Resolve Real-World {GitHub} Issues?},
+  author    = {Jimenez, Carlos E. and Yang, John and Wettig, Alexander and
+               Yao, Shunyu and Pei, Kexin and Press, Ofir and
+               Narasimhan, Karthik},
+  title     = {{SWE-bench}: Can Language Models Resolve Real-World {GitHub}
+               Issues?},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2024}
 }
 
-@misc{iec61131,
-  author       = {{International Electrotechnical Commission}},
-  title        = {{IEC} 61131-3:2013, Programmable Controllers---Part 3: Programming Languages},
-  year         = {2013},
-  howpublished = {Standard}
+@inproceedings{sweagent,
+  author    = {Yang, John and Jimenez, Carlos E. and Wettig, Alexander and
+               Lieret, Kilian and Yao, Shunyu and Narasimhan, Karthik and
+               Press, Ofir},
+  title     = {{SWE-agent}: Agent--Computer Interfaces Enable Automated Software
+               Engineering},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024}
+}
+
+@misc{logrem,
+  author        = {Yuan, He Yang and Zhang, Haonan and Wang, Xin and
+                   Chen, An Ran and Kim, Kisub and Ding, Zishuo and
+                   Li, Zhenhao},
+  title         = {Towards Automatically Pruning Logging Code with Coding
+                   Agents: How Far Are We?},
+  year          = {2026},
+  eprint        = {2610.04716},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE}
 }
 
 @misc{semadiff,
@@ -100,4 +240,72 @@
   archivePrefix = {arXiv},
   primaryClass  = {cs.SE},
   note          = {arXiv:2607.13111v1, 14 July 2026}
+}
+
+@misc{cyclebench,
+  author        = {Chen, Jinyun and Hu, Juntao and Li, Haochen and Song, Wentao
+                   and Gu, Ningbo and Niu, Jianwei and Gao, Qing and Wang, Rui},
+  title         = {Compilation Is Not Correctness: Scan-by-Scan Evaluation of
+                   {LLM}-Generated {PLC} Programs},
+  year          = {2026},
+  eprint        = {2610.28675},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2610.28675v1, 19 October 2026}
+}
+
+@inproceedings{nl2post,
+  author    = {Endres, Madeline and Fakhoury, Sarah and Chakraborty, Saikat and
+               Lahiri, Shuvendu K.},
+  title     = {Can Large Language Models Transform Natural Language Intent into
+               Formal Method Postconditions?},
+  booktitle = {Proceedings of the ACM on Software Engineering (FSE)},
+  volume    = {1},
+  year      = {2024},
+  doi       = {10.1145/3660791}
+}
+
+%% ------------------------------------------- specification gaming and metrics
+
+@misc{goodhart,
+  author        = {Manheim, David and Garrabrant, Scott},
+  title         = {Categorizing Variants of {Goodhart's} Law},
+  year          = {2018},
+  eprint        = {1803.04585},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}
+
+%% ----------------------------------------------------------------- statistics
+
+@article{wilson,
+  author  = {Wilson, Edwin B.},
+  title   = {Probable Inference, the Law of Succession, and Statistical
+             Inference},
+  journal = {Journal of the American Statistical Association},
+  volume  = {22},
+  number  = {158},
+  pages   = {209--212},
+  year    = {1927}
+}
+
+@article{mcnemar,
+  author  = {McNemar, Quinn},
+  title   = {Note on the Sampling Error of the Difference Between Correlated
+             Proportions or Percentages},
+  journal = {Psychometrika},
+  volume  = {12},
+  number  = {2},
+  pages   = {153--157},
+  year    = {1947}
+}
+
+@article{holm,
+  author  = {Holm, Sture},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979}
 }

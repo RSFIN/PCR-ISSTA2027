@@ -12,7 +12,7 @@ FIGDIR = os.path.join(os.path.dirname(EVAL), 'paper', 'figures')
 if not os.path.isdir(FIGDIR):
     FIGDIR = EVAL   # 独立使用时退回 eval/
 
-W, H = 792, 280
+W, H = 792, 268
 INK, MUTED = '#16202A', '#6F7B85'
 RED, GREEN, BLUE = '#C0392B', '#1E8449', '#2E86C1'
 TINT = '#F6F8F9'
@@ -31,7 +31,7 @@ def t(x, y, txt, size=12.4, fill=INK, bold=False, anchor='start', mono=False, it
 
 COL = [19, 211, 403, 595]
 CW = 178
-TOP, BOT = 16, 248
+TOP, BOT = 16, 238
 
 for x in COL:
     s.append('<rect x="%d" y="%d" width="%d" height="%d" rx="7" fill="%s"/>' % (x, TOP, CW, BOT - TOP, TINT))

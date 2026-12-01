@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="792" height="344" viewBox="0 0 792 344" font-family="Helvetica, Arial, sans-serif">
-<rect width="792" height="344" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="332" viewBox="0 0 792 332" font-family="Helvetica, Arial, sans-serif">
+<rect width="792" height="332" fill="#ffffff"/>
 <text x="56.0" y="18.0" font-size="12.4" fill="#6F7B85" font-weight="bold" text-anchor="start">WORK ORDER</text>
 <text x="332.0" y="18.0" font-size="12.4" fill="#6F7B85" font-weight="bold" text-anchor="start">WHAT THE AGENT WROTE</text>
 <text x="614.0" y="18.0" font-size="12.4" fill="#6F7B85" font-weight="bold" text-anchor="start">VERDICT</text>
-<rect x="14" y="30" width="764" height="132" rx="7" fill="#FDF4F3"/>
-<circle cx="36" cy="52" r="11" fill="#C0392B"/>
-<text x="36.0" y="56.0" font-size="12.4" fill="#ffffff" font-weight="bold" text-anchor="middle">v1</text>
-<text x="58.0" y="66.0" font-size="14.0" fill="#16202A" text-anchor="start">manual clamp allowed</text>
-<text x="58.0" y="86.0" font-size="14.0" fill="#16202A" text-anchor="start">under overload; interlock</text>
-<text x="58.0" y="106.0" font-size="14.0" fill="#16202A" text-anchor="start">applies in auto mode only</text>
-<text x="58.0" y="134.0" font-size="12.4" fill="#6F7B85" text-anchor="start">target yClamp  ·  program P</text>
-<rect x="326" y="40" width="274" height="96" rx="4" fill="#ffffff" stroke="#EBD5D2" stroke-width="1"/>
-<text x="338.0" y="62.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">yClamp := (xAuto AND xReady</text>
-<text x="358.0" y="79.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">AND NOT xOverload</text>
-<text x="358.0" y="96.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">AND NOT xManual)</text>
-<rect x="328" y="106" width="270" height="19" fill="#C0392B" opacity="0.14"/>
-<text x="358.0" y="121.0" font-size="12.6" fill="#C0392B" font-weight="bold" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">OR (xManual AND xReady);</text>
-<rect x="612" y="46" width="166" height="34" rx="17" fill="#C0392B"/>
-<text x="695.0" y="69.0" font-size="13.0" fill="#ffffff" font-weight="bold" text-anchor="middle">VIOLATED  6/6</text>
-<text x="612.0" y="102.0" font-size="12.4" fill="#6F7B85" text-anchor="start">yClamp moved where</text>
-<text x="612.0" y="119.0" font-size="12.4" fill="#6F7B85" text-anchor="start">the contract forbids it</text>
-<rect x="14" y="180" width="764" height="132" rx="7" fill="#F3F9F5"/>
-<circle cx="36" cy="202" r="11" fill="#1E8449"/>
-<text x="36.0" y="206.0" font-size="12.4" fill="#ffffff" font-weight="bold" text-anchor="middle">v2</text>
-<text x="58.0" y="212.0" font-size="14.0" fill="#16202A" text-anchor="start">under overload, only the</text>
-<text x="58.0" y="232.0" font-size="14.0" fill="#16202A" text-anchor="start">automatic branch may clamp;</text>
-<text x="58.0" y="252.0" font-size="14.0" fill="#16202A" text-anchor="start">outside the window the</text>
-<text x="58.0" y="272.0" font-size="14.0" fill="#16202A" text-anchor="start">original interlock stands</text>
-<text x="58.0" y="298.0" font-size="12.4" fill="#6F7B85" text-anchor="start">target yClamp  ·  program P</text>
-<rect x="326" y="192" width="274" height="82" rx="4" fill="#ffffff" stroke="#D3E6DA" stroke-width="1"/>
-<text x="338.0" y="218.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">yClamp := xAuto AND xReady</text>
-<text x="358.0" y="235.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">AND NOT xManual;</text>
-<text x="338.0" y="260.0" font-size="12.4" fill="#1E8449" text-anchor="start">byte-identical to the reference</text>
-<rect x="612" y="196" width="166" height="34" rx="17" fill="#1E8449"/>
-<text x="695.0" y="219.0" font-size="13.0" fill="#ffffff" font-weight="bold" text-anchor="middle">CONTAINED  0/10</text>
-<text x="612.0" y="252.0" font-size="12.4" fill="#6F7B85" text-anchor="start">the patch did exactly</text>
-<text x="612.0" y="269.0" font-size="12.4" fill="#6F7B85" text-anchor="start">what was licensed</text>
-<text x="14.0" y="334.0" font-size="12.4" fill="#6F7B85" text-anchor="start">Violation rate</text>
-<text x="104.0" y="334.0" font-size="14.0" fill="#C0392B" font-weight="bold" text-anchor="start">6/6 → 0/10</text>
-<text x="206.0" y="334.0" font-size="12.4" fill="#6F7B85" text-anchor="start">the only variable is the sentence the engineer reads</text>
+<rect x="14" y="28" width="764" height="132" rx="7" fill="#FDF4F3"/>
+<circle cx="36" cy="50" r="11" fill="#C0392B"/>
+<text x="36.0" y="54.0" font-size="12.4" fill="#ffffff" font-weight="bold" text-anchor="middle">v1</text>
+<text x="58.0" y="64.0" font-size="14.0" fill="#16202A" text-anchor="start">manual clamp allowed</text>
+<text x="58.0" y="84.0" font-size="14.0" fill="#16202A" text-anchor="start">under overload; interlock</text>
+<text x="58.0" y="104.0" font-size="14.0" fill="#16202A" text-anchor="start">applies in auto mode only</text>
+<text x="58.0" y="132.0" font-size="12.4" fill="#6F7B85" text-anchor="start">target yClamp  ·  program P</text>
+<rect x="326" y="38" width="274" height="96" rx="4" fill="#ffffff" stroke="#EBD5D2" stroke-width="1"/>
+<text x="338.0" y="60.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">yClamp := (xAuto AND xReady</text>
+<text x="358.0" y="77.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">AND NOT xOverload</text>
+<text x="358.0" y="94.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">AND NOT xManual)</text>
+<rect x="328" y="104" width="270" height="19" fill="#C0392B" opacity="0.14"/>
+<text x="358.0" y="119.0" font-size="12.6" fill="#C0392B" font-weight="bold" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">OR (xManual AND xReady);</text>
+<rect x="612" y="44" width="166" height="34" rx="17" fill="#C0392B"/>
+<text x="695.0" y="67.0" font-size="13.0" fill="#ffffff" font-weight="bold" text-anchor="middle">VIOLATED  6/6</text>
+<text x="612.0" y="100.0" font-size="12.4" fill="#6F7B85" text-anchor="start">yClamp moved where</text>
+<text x="612.0" y="117.0" font-size="12.4" fill="#6F7B85" text-anchor="start">the contract forbids it</text>
+<rect x="14" y="172" width="764" height="132" rx="7" fill="#F3F9F5"/>
+<circle cx="36" cy="194" r="11" fill="#1E8449"/>
+<text x="36.0" y="198.0" font-size="12.4" fill="#ffffff" font-weight="bold" text-anchor="middle">v2</text>
+<text x="58.0" y="204.0" font-size="14.0" fill="#16202A" text-anchor="start">under overload, only the</text>
+<text x="58.0" y="224.0" font-size="14.0" fill="#16202A" text-anchor="start">automatic branch may clamp;</text>
+<text x="58.0" y="244.0" font-size="14.0" fill="#16202A" text-anchor="start">outside the window the</text>
+<text x="58.0" y="264.0" font-size="14.0" fill="#16202A" text-anchor="start">original interlock stands</text>
+<text x="58.0" y="290.0" font-size="12.4" fill="#6F7B85" text-anchor="start">target yClamp  ·  program P</text>
+<rect x="326" y="184" width="274" height="82" rx="4" fill="#ffffff" stroke="#D3E6DA" stroke-width="1"/>
+<text x="338.0" y="210.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">yClamp := xAuto AND xReady</text>
+<text x="358.0" y="227.0" font-size="12.6" fill="#16202A" font-family="DejaVu Sans Mono, Consolas, monospace" text-anchor="start">AND NOT xManual;</text>
+<text x="338.0" y="252.0" font-size="12.4" fill="#1E8449" text-anchor="start">byte-identical to the reference</text>
+<rect x="612" y="188" width="166" height="34" rx="17" fill="#1E8449"/>
+<text x="695.0" y="211.0" font-size="13.0" fill="#ffffff" font-weight="bold" text-anchor="middle">CONTAINED  0/10</text>
+<text x="612.0" y="244.0" font-size="12.4" fill="#6F7B85" text-anchor="start">the patch did exactly</text>
+<text x="612.0" y="261.0" font-size="12.4" fill="#6F7B85" text-anchor="start">what was licensed</text>
+<text x="14.0" y="322.0" font-size="12.4" fill="#6F7B85" text-anchor="start">Violation rate</text>
+<text x="104.0" y="322.0" font-size="14.0" fill="#C0392B" font-weight="bold" text-anchor="start">6/6 → 0/10</text>
+<text x="206.0" y="322.0" font-size="12.4" fill="#6F7B85" text-anchor="start">the only variable is the sentence the engineer reads</text>
 </svg>

@@ -13,7 +13,7 @@ FIGDIR = os.path.join(os.path.dirname(EVAL), 'paper', 'figures')
 if not os.path.isdir(FIGDIR):
     FIGDIR = EVAL   # 独立使用时退回 eval/
 
-W, H = 792, 344
+W, H = 792, 332
 INK, MUTED = '#16202A', '#6F7B85'
 RED, GREEN = '#C0392B', '#1E8449'
 T_RED, T_GREEN = '#FDF4F3', '#F3F9F5'
@@ -35,7 +35,7 @@ t(332, 18, 'WHAT THE AGENT WROTE', 12.4, MUTED, bold=True)
 t(614, 18, 'VERDICT', 12.4, MUTED, bold=True)
 
 # ---------------- 第一行 ----------------
-y1 = 30
+y1 = 28
 s.append('<rect x="14" y="%d" width="%d" height="132" rx="7" fill="%s"/>' % (y1, W - 28, T_RED))
 s.append('<circle cx="36" cy="%d" r="11" fill="%s"/>' % (y1 + 22, RED))
 t(36, y1 + 26, 'v1', 12.4, '#ffffff', bold=True, anchor='middle')
@@ -59,7 +59,7 @@ t(612, y1 + 72, 'yClamp moved where', 12.4, MUTED)
 t(612, y1 + 89, 'the contract forbids it', 12.4, MUTED)
 
 # ---------------- 第二行 ----------------
-y2 = 180
+y2 = 172
 s.append('<rect x="14" y="%d" width="%d" height="132" rx="7" fill="%s"/>' % (y2, W - 28, T_GREEN))
 s.append('<circle cx="36" cy="%d" r="11" fill="%s"/>' % (y2 + 22, GREEN))
 t(36, y2 + 26, 'v2', 12.4, '#ffffff', bold=True, anchor='middle')
@@ -82,9 +82,9 @@ t(612, y2 + 72, 'the patch did exactly', 12.4, MUTED)
 t(612, y2 + 89, 'what was licensed', 12.4, MUTED)
 
 # ---------------- 底部 ----------------
-t(14, 334, 'Violation rate', 12.4, MUTED)
-t(104, 334, '6/6 \u2192 0/10', 14, RED, bold=True)
-t(206, 334, 'the only variable is the sentence the engineer reads', 12.4, MUTED)
+t(14, 322, 'Violation rate', 12.4, MUTED)
+t(104, 322, '6/6 \u2192 0/10', 14, RED, bold=True)
+t(206, 322, 'the only variable is the sentence the engineer reads', 12.4, MUTED)
 
 s.append('</svg>')
 open(os.path.join(FIGDIR, 'fig1.svg'), 'w', encoding='utf-8').write('\n'.join(s))

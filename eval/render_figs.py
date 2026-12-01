@@ -23,11 +23,11 @@ FIG = os.path.join(ROOT, 'paper', 'figures')
 
 # svg basename -> (width, height) of its canvas, in px
 CANVAS = {
-    'fig1': (792, 344),
-    'fig2_arch': (792, 280),
-    'workpoint': (792, 336),
-    'pi_curve': (792, 314),
-    'cost_curve': (792, 322),
+    'fig1': (792, 332),
+    'fig2_arch': (792, 268),
+    'workpoint': (792, 326),
+    'pi_curve': (792, 306),
+    'cost_curve': (792, 314),
 }
 
 CANDIDATES = [
