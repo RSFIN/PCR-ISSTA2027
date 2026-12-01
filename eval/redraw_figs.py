@@ -118,19 +118,19 @@ for r in [.60, .70, .80, .90, 1.00]:
     s.append(txt(L - 9, y + 4, '%d' % round(r * 100), FS_TICK, MUTED, 'end'))
 s += axis(L, R, T, B, 'false-alarm rate (%)', 'recall (%)')
 
-# Pareto 阶梯
-pp = [MT[c] for c in PARETO]
+# Pareto 阶梯：先横后竖，保证与正文 "staircase with two steps" 一致
+pp = sorted([MT[c] for c in PARETO], key=lambda m: float(m['fpr']))
+d = ['M%.1f %.1f' % (X(float(pp[0]['fpr'])), Y(float(pp[0]['recall'])))]
 for a, b in zip(pp, pp[1:]):
-    s.append('<path d="M%.1f %.1f L%.1f %.1f" fill="none" stroke="%s" stroke-width="1.4" '
-             'stroke-dasharray="6 4" opacity="0.6"/>'
-             % (X(float(a['fpr'])), Y(float(a['recall'])),
-                X(float(b['fpr'])), Y(float(b['recall'])), RED))
+    d.append('L%.1f %.1f' % (X(float(b['fpr'])), Y(float(a['recall']))))   # 横
+    d.append('L%.1f %.1f' % (X(float(b['fpr'])), Y(float(b['recall']))))   # 竖
+s.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.5" '
+         'stroke-dasharray="6 4" opacity="0.75"/>' % (' '.join(d), RED))
 
 # 所有点
 COLOR = {'本文': RED, 'A组-LLM': BLUE, 'B组': GREY, '参考臂': PURPLE, 'A组': TEAL}
 for c, m in MT.items():
-    if c == 'C2-same':
-        continue
+    # 19 行全画：C2 与 C2-same 在 (FPR, recall) 上完全重合，视觉上仍是一个点
     f, r = float(m['fpr']), float(m['recall'])
     if r < YMIN - 0.02:
         continue

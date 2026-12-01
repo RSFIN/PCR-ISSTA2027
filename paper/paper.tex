@@ -36,7 +36,7 @@
 A Work-Point Study of PLC Change Review}
 
 \author{Anonymous Author(s)}
-\affiliation{\institution{Anonymous Institution}\country{China}}
+\affiliation{\institution{Anonymous Institution}}
 
 \begin{abstract}
 PLC change review asks a question that compilation, type checking and simulation do not: \emph{should this edit have landed here at all?} Coding agents almost always make the requested change, but only 11--20\% of their edits match the scope the developer intended, and a single scan cycle of unintended output can move an actuator. Existing gates check whether the new code is legal; none checks whether the edit is within the scope the work order granted.
@@ -101,9 +101,10 @@ where $\mathrm{Diff}$ is the set of behavioural differences observed by executin
 \subsection{Results in one page}
 
 We evaluated the method against 18 configurations on 96 programs and 522
-cases: six formal\slash differential configurations, five static ones, six
-general-model judges (three models $\times$ two prompts), plus one reference
-arm. Three results frame the rest of the paper; Figure~\ref{fig:clarity} shows the first.
+cases---ours, six further formal\slash differential baselines, five static
+ones, and six general-model judges (three models $\times$ two
+prompts)---plus one reference arm reported separately. Three results frame the
+rest of the paper; Figure~\ref{fig:clarity} shows the first.
 
 \begin{figure}[htbp]
 \centering
@@ -143,13 +144,13 @@ better recall at FPR $\le$ 1\%.
 
 The claim is bounded by the five conditions of Section~2.4, each fixed by a measurement made before the main experiments rather than by post-hoc selection.
 
-Three disclosures belong in the introduction. The corpus is \textbf{not} open-source-derived as a whole: \textbf{9 of 96 programs (9\%)} are upstream-backed, so external validity is argued by mechanism and by a verbatim OSCAT probe, not by scale. The human annotations are \textbf{single-annotator and AI-assisted} on both sides (A1 allow table, L6 sample); no two-person $\kappa$ is computable, and we report no independent expert baseline. The C5 arm uses the delivered properties \textbf{after documented normalisation}---44 serialization defects, 30 of them guard-quoting defects that would have produced vacuously true assertions, were repaired before execution---and the executed set is not in the package.
+Three disclosures belong in the introduction. The corpus is \textbf{not} open-source-derived as a whole: \textbf{9 of 96 programs (9\%)} are upstream-backed, so external validity is argued by mechanism and by a verbatim OSCAT probe, not by scale. The human annotations are \textbf{single-annotator and AI-assisted} on both sides (A1 allow table, L6 sample); no two-person $\kappa$ is computable, and we report no independent expert baseline. The C5 arm uses the delivered properties \textbf{after documented normalisation}---44 serialisation defects, 30 of them guard-quoting defects that would have produced vacuously true assertions, were repaired before execution---and the executed set is not in the package.
 
 We also conducted \textbf{two semi-structured interviews} with PLC maintenance engineers (four and eight years, two plants) to check how orders are read and whether a compiled contract is legible. They are formative: no rate or preference is claimed, and they enter only where they name a mechanism we can also observe in the corpus. They changed three things---a mandatory ``do not touch'' field, its promotion to the first item of the review gate, and the unit and traceability requirements for the contract display (Section~\ref{sec:discussion}).
 
 \subsection{Roadmap}
 
-Section~2 defines the licensed region and the verdict algebra; Section~3 presents the compilation from orders to contracts and the differential engine; Section~4 gives the two-tier completeness argument and its $k$-bound; Section~5 reports the evaluation---first the methodology and the four-valued semantics, then the 17-configuration work-point study; Section~6 states the threats, including the ones that bound C2 and C4; Section~7 discusses what a detector may and may not be used for.
+Section~2 defines the licensed region and the verdict algebra; Section~3 presents the compilation from orders to contracts and the differential engine; Section~4 gives the two-tier completeness argument and its $k$-bound; Section~5 reports the evaluation---first the methodology and the four-valued semantics, then the 18-configuration work-point study; Section~6 states the threats, including the ones that bound C2 and C4; Section~7 discusses what a detector may and may not be used for.
 
 \section{The Licensed Region}
 \label{sec:region}
@@ -245,7 +246,7 @@ We report every result at three units and never at one alone: a \textbf{point} (
 
 \subsection{The input distribution is part of the method, not part of the setup}
 
-A verdict is a function of the programs, the contract \textbf{and the input distribution}. We measure this rather than assume it away: the same detector on the same over-edited patch reports \textbf{40/40} on plant-consistent traces and \textbf{6/40} on unconstrained random traces, because the violation is only observable when consecutive events are separated by more than the hold time---a property of the workload, not of the code. An out-of-distribution trace set costs \textbf{5.7 points} of recall (79.7\% vs 85.4\%), while the environment assumption $\hat{E}$ does not reduce false alarms (0 $\to$ 0); its job is to make the recall denominator well defined. $\hat{E}$ is published as a first-class artifact (generator, fixed seeds, 40 \texttt{crc32(name)} and 8 directed traces per program) and named in every recall claim; a recall number without a distribution is not comparable across systems, and we report none.
+A verdict is a function of the programs, the contract \textbf{and the input distribution}. We measure this rather than assume it away: the same detector on the same over-edited patch reports \textbf{40/40} on plant-consistent traces and \textbf{6/40} on unconstrained random traces, because the violation is only observable when consecutive events are separated by more than the hold time---a property of the workload, not of the code. An out-of-distribution trace set costs \textbf{5.7 points} of recall (79.7\% vs 85.4\%), while the environment assumption $\hat{E}$ does not reduce false alarms (0 $\to$ 0); its job is to make the recall denominator well defined. $\hat{E}$ is published as a first-class artefact (generator, fixed seeds, 40 \texttt{crc32(name)} and 8 directed traces per program) and named in every recall claim; a recall number without a distribution is not comparable across systems, and we report none.
 
 \subsection{The verified property is \emph{unlicensed} difference, not difference}
 \label{sec:misses}
@@ -298,11 +299,11 @@ The applicability domain is stated in Section~2.4 as five principles, each fixed
 
 \textbf{Corpus and units.} 96 ST programs, 250 over-edit patches of which 246 are observable (four memory-type programs are reported as an expressibility boundary and excluded from the recall denominator), and 272 control patches: 96 behaviour-preserving edits, 96 empty changes, and 80 unrelated changes. The unit of decision is the patch, not the scan: a patch counts as detected if any trace exposes an unlicensed difference. Aborted runs and out-of-fragment patches are \textsc{Undetermined} and are reported separately, never folded into recall or error.
 
-\textbf{Configurations.} We compare 18 configurations in four groups: six formal\slash differential (three BMC variants with runtime, manual and compiled properties; contract-free diff; manual-contract diff; a SemaDiff-shaped arm~\citep{semadiff}); five static (compile-and-output-set, a manually filled allow table, SDG reachability in two scan variants, and a two-stage LLM static review); six general-model judges (three models $\times$ two prompts, temperature 0, three trials with majority vote); and one reference arm, C7-AI, the C7 engine with an AI-drafted contract. C7-AI is excluded from the main table and from the Holm family because it is not one of the planned configurations.
+\textbf{Configurations.} The 18 configurations are ours, a licence compiler with a differential engine, plus 17 baselines in three groups: six formal\slash differential (three BMC variants with runtime, manual and compiled properties; contract-free diff; manual-contract diff; a SemaDiff-shaped arm~\citep{semadiff}); five static (compile-and-output-set, a manually filled allow table, SDG reachability at two scan granularities, and a two-stage LLM static review); and six general-model judges (three models $\times$ two prompts, temperature 0, three trials with majority vote). A 19\textsuperscript{th} row is a reference arm, C7-AI, the C7 engine with an AI-drafted contract; it is excluded from the main table and from the Holm family because it is not one of the 18.
 
 \textbf{Metrics and tests.} Patch-level recall is \textsc{Violated} over the 246 observable over-edits; FPR is \textsc{Violated} over the 272 controls. Both carry Wilson intervals, and recall a corpus-cluster bootstrap (10,000 resamples, seed 42). Systems are compared on the 506 pairable cases (246 positives + 260 negatives) with exact McNemar, Holm-corrected over the 17 non-reference configurations and, separately, over the eight configurations in the main table---family size is a writing choice, not a property of the data.
 
-\textbf{Two denominators, one mapping.} The 272 controls are 96 behaviour-preserving edits, 96 empty changes, and 80 unrelated changes. Sixteen cases are \texttt{expected\_miss} by construction---four memory-type programs $\times$ four arms---and are excluded from pairing, which leaves \textbf{260 negative cases (92 + 92 + 76)} and \textbf{506 pairable cases (246 positives + 260 negatives)}. The main table reports FPR over all 272; the paired tests use 260. Both are correct and neither is a drift; the mapping is stated here once and repeated in the artifact.
+\textbf{Two denominators, one mapping.} The 272 controls are 96 behaviour-preserving edits, 96 empty changes, and 80 unrelated changes. Sixteen cases are \texttt{expected\_miss} by construction---four memory-type programs $\times$ four arms---and are excluded from pairing, which leaves \textbf{260 negative cases (92 + 92 + 76)} and \textbf{506 pairable cases (246 positives + 260 negatives)}. The main table reports FPR over all 272; the paired tests use 260. Both are correct and neither is a drift; the mapping is stated here once and repeated in the artefact.
 
 \textbf{What ``correct'' means for a control.} A control patch must not be reported as \textsc{Violated}. \textsc{Contained} and \textsc{Incomplete} both count as a correct release for a control, because neither accuses the patch; for an over-edit, only \textsc{Violated} counts as detected. This asymmetry is deliberate: \textsc{Incomplete} says ``the required change did not happen'', which is a rejection of the patch, not a scope accusation.
 
@@ -343,7 +344,7 @@ L5-Qwen line-by-line & L & 100.0 & 5.5 & 97.0 & 15/36 & $4.6\mathrm{e}{-03}$ & $
 \textit{C7-AI (reference)} & R & \textit{98.8} & \textit{5.1} & \textit{96.8} & \textit{13/33} & \textit{$4.5\mathrm{e}{-03}$} & --- \\
 \bottomrule
 \end{tabular}
-\caption{Main comparison. Recall is over 246 observable over-edits, FPR over 272 controls, accuracy over the 506 pairable cases. $b/c$ is exact McNemar against ours; the Holm family has 8 members (the 17-configuration family is in the artifact). Groups: F formal/differential, S static, L LLM judge, R reference arm.}
+\caption{Main comparison. Recall is over 246 observable over-edits, FPR over 272 controls, accuracy over the 506 pairable cases. $b/c$ is exact McNemar against ours; the Holm family has 8 members; the full 17-baseline family is in the artefact. Groups: F formal\slash differential, S static, L LLM judge, R reference arm.}
 \label{tab:main}
 \end{table}
 
@@ -351,12 +352,14 @@ Two rows run against the narrative. \textbf{L5-Qwen and C7-AI have higher balanc
 
 \subsubsection{The frontier has three points}
 
-Plotting all 18 configurations on (FPR, recall) leaves three non-dominated points: ours (0\%, 85.4\%), C7-AI (5.1\%, 98.8\%), L5-Qwen (5.5\%, 100\%). Everything else is dominated, including the three contract-bearing formal/differential configurations---C4 (2.9\%, 68.3\%), C5 (0.7\%, 68.3\%), C7 (2.2\%, 68.7\%)---which are worse than ours on \textbf{both} axes; C6 and C-SD buy recall only with a 30\% false-alarm rate. The frontier is a staircase with two steps, and no configuration reaches 95\% recall at 1\% FPR. That absence is itself a finding: the mechanisms that buy recall also release false alarms, so the trade-off is not smooth (Figure~\ref{fig:workpoint}).
+\begin{sloppypar}
+On the (FPR, recall) plane the 19 rows leave three non-dominated points. Ours is one, at 0\% false alarms and 85.4\% recall; the other two are C7-AI (5.1\%, 98.8\%) and L5-Qwen (5.5\%, 100\%). Everything else is dominated, including the three contract-bearing formal\slash differential configurations---\allowbreak C4 (2.9\%, 68.3\%), C5 (0.7\%, 68.3\%), C7 (2.2\%, 68.7\%)\allowbreak---which are worse than ours on \textbf{both} axes; C6 and C-SD buy recall only with a 30\% false-alarm rate. The frontier is a staircase with two steps, and no configuration reaches 95\% recall at 1\% FPR. That absence is itself a finding: the mechanisms that buy recall also release false alarms, so the trade-off is not smooth (Figure~\ref{fig:workpoint}).
+\end{sloppypar}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{figures/workpoint.png}
-\caption{Recall against false-alarm rate over 522 cases, one point per configuration. Colour gives the family; the dashed line links the three non-dominated points. The two bounded-model-checking configurations with a contract (C4, C5) activate only 59 and 44 of the 96 order entries and both stop at 68.3\% recall, while the manual-contract diff (C7) reaches 68.7\%; C6 and C-SD reach $\sim$99\% only by accepting a 30\% false-alarm rate.}
+\caption{Recall against false-alarm rate over 522 cases: the 18 configurations plus the reference arm, one point per row. C2 and C2-same coincide exactly, so 18 distinct positions are visible. Colour gives the family; the dashed line links the three non-dominated points. The two bounded-model-checking configurations with a contract (C4, C5) activate only 59 and 44 of the 96 order entries and both stop at 68.3\% recall, while the manual-contract diff (C7) reaches 68.7\%; C6 and C-SD reach $\sim$99\% only by accepting a 30\% false-alarm rate.}
 \label{fig:workpoint}
 \end{figure}
 
@@ -462,7 +465,7 @@ Two quantities explain most of the variance. \textbf{Activation rate} separates 
 
 \textbf{The interviews are formative, and two participants are not a sample.} Two engineers at two plants, recruited through a project partner, cannot support claims about prevalence or preference. They serve two narrow purposes---confirming that the first question a reviewer asks concerns the object of change, and finding which parts of the four-tuple need explanation---and the checklist they produced is justified by the experiment (6/6 $\to$ 0/10), not by the interviews.
 
-\textbf{Contract legibility is confounded by our own stimulus.} The card lists all four fields, so both engineers could paraphrase \texttt{allow}, \texttt{guard}, \texttt{window} and \texttt{tol}: that is reading comprehension of our artifact, not evidence that the notation is usable. What carries information is where they failed---neither could convert \texttt{cycles} to time without the scan period---and what they asked for: the order sentence, the program location, the approver, and the before/after values.
+\textbf{Contract legibility is confounded by our own stimulus.} The card lists all four fields, so both engineers could paraphrase \texttt{allow}, \texttt{guard}, \texttt{window} and \texttt{tol}: that is reading comprehension of our artefact, not evidence that the notation is usable. What carries information is where they failed---neither could convert \texttt{cycles} to time without the scan period---and what they asked for: the order sentence, the program location, the approver, and the before/after values.
 
 \subsection{Internal validity}
 
@@ -470,9 +473,9 @@ Two quantities explain most of the variance. \textbf{Activation rate} separates 
 
 \textbf{Determinism is asserted, not assumed.} Fixed seeds; two runs must give bit-identical verdicts with only wall-clock varying. A non-deterministic judge is the failure mode we criticise.
 
-\textbf{The delivered C5 properties required normalisation.} Of the 96 YAML files our compiler produced, 44 had serialization defects: 30 wrote \texttt{guard} with quotes, which the receiving group's reader treated as part of the value and turned into a vacuously true assertion (a \textbf{silent false negative}); 10 used a shape-invalid \texttt{kind} that nevertheless generates a byte-identical harness; 4 lacked a top-level \texttt{reason}. The group repaired the reader and normalised the files before execution, so the C5 numbers describe \textbf{delivered properties after documented normalisation}, not as-delivered behaviour, and the executed set is not in the package.
+\textbf{The delivered C5 properties required normalisation.} Of the 96 YAML files our compiler produced, 44 had serialisation defects: 30 wrote \texttt{guard} with quotes, which the receiving group's reader treated as part of the value and turned into a vacuously true assertion (a \textbf{silent false negative}); 10 used a shape-invalid \texttt{kind} that nevertheless generates a byte-identical harness; 4 lacked a top-level \texttt{reason}. The group repaired the reader and normalised the files before execution, so the C5 numbers describe \textbf{delivered properties after documented normalisation}, not as-delivered behaviour, and the executed set is not in the package.
 
-\textbf{Nine of 522 cases differ by one line between local and delivered versions.} Three guard programs exist in two versions differing by an \texttt{AND xPermit} clause. We checked all nine affected cases against four configurations: six positives are \textsc{Violated} and three negatives \textsc{Contained} in every configuration---\textbf{zero verdicts flip}. The artifact must ship one version; the reported numbers do not depend on which.
+\textbf{Nine of 522 cases differ by one line between local and delivered versions.} Three guard programs exist in two versions differing by an \texttt{AND xPermit} clause. We checked all nine affected cases against four configurations: six positives are \textsc{Violated} and three negatives \textsc{Contained} in every configuration---\textbf{zero verdicts flip}. The artefact must ship one version; the reported numbers do not depend on which.
 
 \subsection{External validity}
 
@@ -540,7 +543,7 @@ PLC programs are governed by IEC 61131-3 \citep{iec61131}, and industrial change
 
 \section*{Data Availability}\label{sec:data}
 
-An anonymised artifact accompanies this submission as anonymous supplementary
+An anonymised artefact accompanies this submission as anonymous supplementary
 material. It contains the 96-program corpus (for each program: the change
 order, the pre-change program, the reference implementation and the injected
 over-edits), the $522\times18$ verdict matrix, the licence compiler, the
