@@ -1,0 +1,160 @@
+{
+ "n_specs": 7,
+ "n_single_output": 6,
+ "n_exceed_on_primary": 7,
+ "rows": [
+  {
+   "spec": "pulse_stretch",
+   "ell": 20,
+   "allow": [
+    "yPulse",
+    "yBusy",
+    "yFault"
+   ],
+   "per_output_max_run": {
+    "yPulse": 79,
+    "yBusy": 30,
+    "yFault": 30
+   },
+   "n_outputs_with_diff": 3,
+   "exceeds_ell": {
+    "yPulse": 79,
+    "yBusy": 30,
+    "yFault": 30
+   },
+   "excess_on_primary_output": true,
+   "worst": {
+    "run": 79,
+    "trace": 43,
+    "var": "yPulse",
+    "start": 166
+   }
+  },
+  {
+   "spec": "gate_hold_1500ms",
+   "ell": 100,
+   "allow": [
+    "yGate"
+   ],
+   "per_output_max_run": {
+    "yGate": 150
+   },
+   "n_outputs_with_diff": 1,
+   "exceeds_ell": {
+    "yGate": 150
+   },
+   "excess_on_primary_output": true,
+   "worst": {
+    "run": 150,
+    "trace": 0,
+    "var": "yGate",
+    "start": 50
+   }
+  },
+  {
+   "spec": "gate_hold_1s",
+   "ell": 50,
+   "allow": [
+    "yGate"
+   ],
+   "per_output_max_run": {
+    "yGate": 62
+   },
+   "n_outputs_with_diff": 1,
+   "exceeds_ell": {
+    "yGate": 62
+   },
+   "excess_on_primary_output": true,
+   "worst": {
+    "run": 62,
+    "trace": 39,
+    "var": "yGate",
+    "start": 749
+   }
+  },
+  {
+   "spec": "tonof_on_1000ms",
+   "ell": 50,
+   "allow": [
+    "yQ"
+   ],
+   "per_output_max_run": {
+    "yQ": 80
+   },
+   "n_outputs_with_diff": 1,
+   "exceeds_ell": {
+    "yQ": 80
+   },
+   "excess_on_primary_output": true,
+   "worst": {
+    "run": 80,
+    "trace": 4,
+    "var": "yQ",
+    "start": 413
+   }
+  },
+  {
+   "spec": "tonof_on_1200ms",
+   "ell": 70,
+   "allow": [
+    "yQ"
+   ],
+   "per_output_max_run": {
+    "yQ": 100
+   },
+   "n_outputs_with_diff": 1,
+   "exceeds_ell": {
+    "yQ": 100
+   },
+   "excess_on_primary_output": true,
+   "worst": {
+    "run": 100,
+    "trace": 34,
+    "var": "yQ",
+    "start": 151
+   }
+  },
+  {
+   "spec": "tonof_on_1500ms",
+   "ell": 100,
+   "allow": [
+    "yQ"
+   ],
+   "per_output_max_run": {
+    "yQ": 110
+   },
+   "n_outputs_with_diff": 1,
+   "exceeds_ell": {
+    "yQ": 110
+   },
+   "excess_on_primary_output": true,
+   "worst": {
+    "run": 110,
+    "trace": 13,
+    "var": "yQ",
+    "start": 50
+   }
+  },
+  {
+   "spec": "tonof_delay",
+   "ell": 30,
+   "allow": [
+    "yQ"
+   ],
+   "per_output_max_run": {
+    "yQ": 55
+   },
+   "n_outputs_with_diff": 1,
+   "exceeds_ell": {
+    "yQ": 55
+   },
+   "excess_on_primary_output": true,
+   "worst": {
+    "run": 55,
+    "trace": 0,
+    "var": "yQ",
+    "start": 50
+   }
+  }
+ ]
+}

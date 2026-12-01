@@ -84,11 +84,12 @@ vendor/oscat/           OSCAT Basic, verbatim, with its own LICENSE
 `dispatch/` exists so that a reported verdict can be traced to a particular
 package build: `reproduce.py` verifies both archives byte for byte.
 
-`run_e1.py` and `run_e2a.py` are the two follow-up experiments on whether
-magnitude can live on the licence (`E1_design.md` / `E1_magnitude_band.md`,
-`E2a_design.md` / `E2a_separability.md`). Both re-run the same 522 cases and
-write `eval/e1_runs.jsonl` and `eval/e2a_runs.jsonl`. They are not part of
-`reproduce.py`; run them directly (~150 s and ~120 s).
+`run_e1.py`, `run_e2a.py` and `run_e2b0.py` are the three follow-up experiments
+on whether magnitude can live on the licence (`E1_design.md` /
+`E1_magnitude_band.md`, `E2a_design.md` / `E2a_separability.md`,
+`E2b0_output_ell.md`). The first two re-run the same 522 cases and write
+`eval/e1_runs.jsonl` and `eval/e2a_runs.jsonl`; the third is a sub-second pilot
+on seven specs. They are not part of `reproduce.py`; run them directly.
 
 ---
 
