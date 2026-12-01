@@ -118,7 +118,17 @@ def ours():
         d = json.load(open(p, encoding='utf-8'))
         cl = (d.get('contract') or {}).get('clauses') or []
         allow = cl[0].get('allow', []) if cl else []
-        out.append(rec(name, len(allow), bool(allow), False, None, 0))
+        win = None
+        tol = 0.0
+        if cl:
+            w = cl[0].get('window')
+            if isinstance(w, (list, tuple)) and len(w) == 2:
+                win = float(w[1]) - float(w[0])
+            try:
+                tol = float(cl[0].get('tol') or 0)
+            except (TypeError, ValueError):
+                tol = 0.0
+        out.append(rec(name, len(allow), bool(allow), win is not None, win, tol))
     return out
 
 
@@ -138,7 +148,7 @@ def summarize(label, rows, note):
 
 
 rows = [
-    summarize('OURS', ours(), 'contract.json; allow 非空视为激活；无 window/tol 槽'),
+    summarize('OURS', ours(), 'contract.json; allow 非空视为激活；window 取 clauses[0].window'),
     summarize('C4', from_yaml_files(glob.glob(os.path.join(B, '03_C4_bmc_manual/props/c4/*.yaml'))),
               'manual YAML; scope/window 槽 active'),
     summarize('C5', from_c5_zip(os.path.join(W, '分发/C5属性_96份_20261112.zip')),

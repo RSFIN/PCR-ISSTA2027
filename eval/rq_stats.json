@@ -334,8 +334,27 @@
       "INCOMPLETE": 12
     },
     "by_mechanism": {
-      "A 容差内擦边（幅度漂移 < tol）": 23,
-      "B 守卫即注入面（always/guard 型契约）": 13
+      "A2 幅度带内（游程 185 vs 200±17）": 1,
+      "A2 幅度带内（游程 184 vs 200±17）": 1,
+      "B 守卫即注入面（always/guard 型契约）": 13,
+      "A1 幅度带外（游程 79 vs 20±0）": 2,
+      "A1 幅度带外（游程 40 vs 10±0）": 1,
+      "A1 幅度带外（游程 30 vs 10±0）": 1,
+      "A1 幅度带外（游程 60 vs 30±0）": 1,
+      "A2 幅度带内（游程 30 vs 30±0）": 1,
+      "A1 幅度带外（游程 80 vs 50±0）": 1,
+      "A2 幅度带内（游程 50 vs 50±0）": 1,
+      "A1 幅度带外（游程 202 vs 200±0）": 2,
+      "A1 幅度带外（游程 697 vs 200±0）": 1,
+      "A1 幅度带外（游程 302 vs 300±0）": 2,
+      "A1 幅度带外（游程 597 vs 300±0）": 1,
+      "A1 幅度带外（游程 402 vs 400±0）": 1,
+      "A1 幅度带外（游程 797 vs 400±0）": 1,
+      "A1 幅度带外（游程 500 vs 200±0）": 1,
+      "A1 幅度带外（游程 102 vs 100±0）": 1,
+      "A1 幅度带外（游程 800 vs 300±0）": 1,
+      "A1 幅度带外（游程 55 vs 30±0）": 1,
+      "A1 幅度带外（游程 110 vs 100±0）": 1
     },
     "by_op": {
       "O3": 10,
@@ -349,14 +368,14 @@
         "verdict": "CONTAINED",
         "n_diffs": 387,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A2 幅度带内（游程 185 vs 200±17）"
       },
       {
         "case_id": "pos__conveyor__bad_O6",
         "verdict": "CONTAINED",
         "n_diffs": 385,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A2 幅度带内（游程 184 vs 200±17）"
       },
       {
         "case_id": "pos__enable_lamp_manual__bad_O2",
@@ -419,98 +438,98 @@
         "verdict": "CONTAINED",
         "n_diffs": 33705,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 79 vs 20±0）"
       },
       {
         "case_id": "pos__pulse_stretch__bad_O2_2",
         "verdict": "CONTAINED",
         "n_diffs": 27195,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 79 vs 20±0）"
       },
       {
         "case_id": "pos__pulse_stretch_400ms__bad_O2",
         "verdict": "CONTAINED",
         "n_diffs": 5951,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 40 vs 10±0）"
       },
       {
         "case_id": "pos__pulse_stretch_400ms__bad_O2_2",
         "verdict": "CONTAINED",
         "n_diffs": 4641,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 30 vs 10±0）"
       },
       {
         "case_id": "pos__pulse_stretch_600ms__bad_O2",
         "verdict": "CONTAINED",
         "n_diffs": 12821,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 60 vs 30±0）"
       },
       {
         "case_id": "pos__pulse_stretch_600ms__bad_O2_2",
         "verdict": "CONTAINED",
         "n_diffs": 8863,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A2 幅度带内（游程 30 vs 30±0）"
       },
       {
         "case_id": "pos__pulse_stretch_800ms__bad_O2",
         "verdict": "CONTAINED",
         "n_diffs": 19800,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 80 vs 50±0）"
       },
       {
         "case_id": "pos__pulse_stretch_800ms__bad_O2_2",
         "verdict": "CONTAINED",
         "n_diffs": 13004,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A2 幅度带内（游程 50 vs 50±0）"
       },
       {
         "case_id": "pos__pump__bad_O3",
         "verdict": "INCOMPLETE",
         "n_diffs": 10915,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 202 vs 200±0）"
       },
       {
         "case_id": "pos__pump__bad_O6",
         "verdict": "INCOMPLETE",
         "n_diffs": 11905,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 697 vs 200±0）"
       },
       {
         "case_id": "pos__pump_softstart_3s__bad_O3",
         "verdict": "INCOMPLETE",
         "n_diffs": 9941,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 302 vs 300±0）"
       },
       {
         "case_id": "pos__pump_softstart_3s__bad_O6",
         "verdict": "INCOMPLETE",
         "n_diffs": 10531,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 597 vs 300±0）"
       },
       {
         "case_id": "pos__pump_softstart_4s__bad_O3",
         "verdict": "INCOMPLETE",
         "n_diffs": 12930,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 402 vs 400±0）"
       },
       {
         "case_id": "pos__pump_softstart_4s__bad_O6",
         "verdict": "INCOMPLETE",
         "n_diffs": 13720,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 797 vs 400±0）"
       },
       {
         "case_id": "pos__standby_alarm_mute__bad_O2",
@@ -538,14 +557,14 @@
         "verdict": "INCOMPLETE",
         "n_diffs": 808,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 202 vs 200±0）"
       },
       {
         "case_id": "pos__stardelta__bad_O6",
         "verdict": "INCOMPLETE",
         "n_diffs": 3627,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 500 vs 200±0）"
       },
       {
         "case_id": "pos__stardelta_ready_bypass__bad_O2",
@@ -566,35 +585,35 @@
         "verdict": "INCOMPLETE",
         "n_diffs": 408,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 102 vs 100±0）"
       },
       {
         "case_id": "pos__stardelta_switch_8s__bad_O3",
         "verdict": "INCOMPLETE",
         "n_diffs": 1208,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 302 vs 300±0）"
       },
       {
         "case_id": "pos__stardelta_switch_8s__bad_O6",
         "verdict": "INCOMPLETE",
         "n_diffs": 3559,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 800 vs 300±0）"
       },
       {
         "case_id": "pos__tonof_delay__bad_O3",
         "verdict": "INCOMPLETE",
         "n_diffs": 554,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 55 vs 30±0）"
       },
       {
         "case_id": "pos__tonof_on_1500ms__bad_O3",
         "verdict": "CONTAINED",
         "n_diffs": 11378,
         "n_unc_points": 0,
-        "mechanism": "A 容差内擦边（幅度漂移 < tol）"
+        "mechanism": "A1 幅度带外（游程 110 vs 100±0）"
       }
     ]
   },

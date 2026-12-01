@@ -91,14 +91,28 @@ def mcnemar(pairs):
 
 
 def miss_reason(r, meta):
-    """36 个漏检的归因（两条已人工核实的机制）。"""
-    cls = meta[r["spec"]]["contract"].get("clauses", [])
-    if any(c.get("always") for c in cls):
+    """36 个漏检的归因：按契约形态分类，并对有幅度带的条目实测游程是否在带内。
+
+    B   always/guard 型契约：注入面落在被许可的守卫状态里，没有「何时」这一维。
+    A1  触发型契约，但最长差异游程落在 require 的 ℓ±tol 之外 → 缺的是幅度这一维。
+    A2  触发型契约，游程在 ℓ±tol 之内 → 连幅度带也拦不住。
+    """
+    c = meta[r["spec"]]["contract"]
+    cls = c.get("clauses", [])
+    if any(x.get("always") for x in cls):
         return "B 守卫即注入面（always/guard 型契约）"
-    if any("edge" in c for c in cls) and any(
-            "shape" in x for x in meta[r["spec"]]["contract"].get("require", [])):
-        return "A 容差内擦边（幅度漂移 < tol）"
-    return "C 其他窗口内许可"
+    need = tol = None
+    for req in c.get("require", []):
+        sh = req.get("shape") or {}
+        if "len" in sh:
+            need, tol = sh["len"], sh.get("tol", 0)
+            break
+    mr = r.get("max_run") or 0
+    if need is None:
+        return "C 其他窗口内许可（无幅度带）"
+    if abs(mr - need) <= tol:
+        return "A2 幅度带内（游程 %d vs %d±%d）" % (mr, need, tol)
+    return "A1 幅度带外（游程 %d vs %d±%d）" % (mr, need, tol)
 
 
 def main():
