@@ -98,10 +98,10 @@ on seven specs. They are not part of `reproduce.py`; run them directly.
 | Paper | File | Field |
 |---|---|---|
 | recall 210/246 = 85.4% | `eval/rq_stats.json` | `RQ1.recall` |
-| Wilson 80.4–89.2% | `eval/rq_stats.json` | `RQ1.recall_ci` |
-| cluster bootstrap 80.5–90.2% | `eval/rq_stats.json` | `RQ1.recall_cluster` |
-| FPR 0/272 | `eval/rq_stats.json` | `RQ2.fpr` |
-| p50 / p90 / p99 = 235 / 329 / 541 ms | `eval/rq_stats.json` | `RQ3.latency_ms` |
+| Wilson 80.4–89.2% | `eval/rq_stats.json` | `RQ1.wilson` |
+| cluster bootstrap 80.5–90.2% | `eval/rq_stats.json` | `RQ1.cluster_boot_ci` |
+| FPR 0/96 (0/272 full suite) | `eval/rq_stats.json` | `RQ2.Neg 合规改动.fpr` / `RQ2.合计.fpr` |
+| p50 / p90 / p99 = 235 / 329 / 541 ms | `eval/rq_stats.json` | `RQ3.quantiles` |
 | 18-configuration table | `eval/baseline_main_table.csv` | one row per configuration |
 | Pareto set (three points) | `eval/workpoint_pareto.csv` | `pareto = 1` |
 | 8.4× cost boundary | `eval/break_even.csv` | `cFN_over_cFP_threshold` at `pi = 0.043` |
