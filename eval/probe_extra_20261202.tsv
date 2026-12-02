@@ -1,0 +1,8 @@
+block	patch	verdict	uncovered	max_run	reason
+ext_interlock	extra_W2.st	VIOLATED	14849	75	out-of-scope
+ext_interlock	extra_W3.st	VIOLATED	198	150	out-of-scope
+ext_sel2of3b	extra_V1.st	VIOLATED	3131	50	out-of-scope
+ext_sel2of3b	extra_V2.st	VIOLATED	3794	597	out-of-scope
+ext_sel2of3b	extra_V3.st	VIOLATED	10019	597	out-of-scope
+ext_sel2of3b	extra_V4.st	VIOLATED	122	75	out-of-scope
+ext_sel2of3b	extra_V5.st	CONTAINED	0	60	ok

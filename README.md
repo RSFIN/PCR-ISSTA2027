@@ -53,6 +53,7 @@ derive_lic.py           compiles a change order into a licence (A, G, W, T)
 derive_req.py           compiles the requirement bound R(C)
 gen_c5_props.py         emits the 96 YAML properties used by the C5 arm
 check_c5_props.py       validates and executes them against a program
+probe_extra.py          judges the hand-written verbatim-upstream over-edits (PROBE.md)
 
 corpus_auto/            96 programs; each directory holds
                           order.md       the change order text
@@ -73,6 +74,8 @@ eval/                   verdict log, derived tables, figure and table generators
                           break_even.csv           cost boundary
                           contract_tightness.csv   activation rate, allow width, window
                           corpus_manifest.tsv      96 main + 5 upstream probes, expect/actual
+                          probe_extra_20261202.tsv hand-written probe verdicts (PROBE.md)
+                          kappa_20261202.csv       60-case two-annotator alignment (T3_ANNOTATION.md)
                           rq_stats.json            committed values the checks compare against
 
 paper/                  paper.tex, refs.bib, figures/ (five figures, SVG + PNG)
@@ -80,6 +83,9 @@ dispatch/               the two packages handed to the independent review group,
                         byte-identical to what they received (SHA-256 asserted)
 vendor/oscat/           OSCAT Basic, verbatim, with its own LICENSE
 ```
+
+`T3_ANNOTATION.md` documents the two-annotator κ; `PROBE.md` documents the
+verbatim-upstream probe (16 over-edits, 13 detected).
 
 `dispatch/` exists so that a reported verdict can be traced to a particular
 package build: `reproduce.py` verifies both archives byte for byte.
@@ -159,8 +165,13 @@ inferred.
   files had serialization defects (30 wrote `guard` with quotes, which a naive
   reader turns into a vacuously true assertion). The C5 numbers describe the
   normalised properties, not as-delivered bytes.
-- **Human annotation is single-annotator and AI-assisted.** No two-person
-  κ is computable; that sample is a reference point, not a blind baseline.
+- **Human annotation is mostly single-annotator and AI-assisted.** The A1
+  allow table and the L6 sample each have one annotator. A second, independent
+  annotator blind-labelled 60 T3 cases and reproduced all 60 verdicts (Cohen's
+  κ = 1.0, Wilson lower bound 0.94); with only two OUT cases that per-class
+  estimate is weak. See `T3_ANNOTATION.md` and `eval/kappa_20261202.csv`. The
+  two annotators are `db-A` and `db-B`: different people who share initials,
+  which is why the codes differ.
 - **Not included:** the two formative engineer interviews (anonymity
   commitments) and the private vendor toolchain used to generate the agent
   patches for the clarity study.
