@@ -44,7 +44,7 @@ A Work-Point Study of PLC Change Review}
 \affiliation{\institution{Anonymous Institution}}
 
 \begin{abstract}
-PLC change review asks a question that compilation, type checking and simulation do not: \emph{should this edit have landed here at all?} Coding agents almost always make the requested change, but on log-pruning tasks only 11--20\% of their edits match the scope the developer intended, and a single scan cycle of unintended output can move an actuator. Existing gates check whether the new code is legal; none checks whether the edit is within the scope the work order granted.
+PLC change review asks a question that compilation, type checking and simulation do not: \emph{should this edit have landed here at all?} Coding agents almost always make the requested change, but on log-pruning tasks only 11--20\% of their edits match the scope the developer intended, and a single scan cycle of unintended output can move an actuator. Existing gates check whether the new code is legal; none checks whether the edit is within the scope the work order granted. We make the work order, not the program, the unit of verification.
 
 We compile the work order into an auditable licensed region---which outputs may change, under which operating condition, and for how long---and decide containment by cycle-accurate differential execution. On 96 PLC programs and 250 over-edit patches (246 observable) the procedure detects 92.3\% of cases whose boundary is statically expressible and 85.4\% corpus-wide, with zero false alarms in the 86 controls that can produce a difference (0/272 over the full suite), at 235\,ms per case and no API cost.
 
@@ -85,6 +85,8 @@ asking a general model & \emph{does it look right?} & no boundary is defined, so
 \end{table}
 
 The question in the gap is \textbf{``should this change have happened here?''} To our knowledge---we searched ACM DL, IEEE Xplore and arXiv in November 2026---no published work poses it as a task with an executable decision procedure.
+
+\textbf{The unit is the work order.} Existing checks verify a program, a transformation, or a behavioural change; we verify a change against the order that authorized it---which is why the deliverable is a licence a reviewer can read and version, not another verdict.
 
 \subsection{The task, and three deliberate choices}
 
@@ -504,7 +506,7 @@ Four earlier claims are retired: C7's 150/145 acceptance counts (the released co
 
 \subsection{Three findings that outlive the tool}
 
-\textbf{The lower bound does not detect, and that is the point.} Removing the requirement bound leaves recall unchanged, because the verdict structure only allows \textsc{Contained} $\to$ \textsc{Incomplete}$;$ it rejects patches that did not do the job (96/96, 75/80) and names under-licensing, so the two bounds deserve separate budgets.
+\textbf{The lower bound does not detect, and that is the point.} Removing the requirement bound leaves recall unchanged, because the verdict structure only allows \textsc{Contained} $\to$ \textsc{Incomplete}; it rejects patches that did not do the job (96/96, 75/80) and names under-licensing, so the two bounds deserve separate budgets.
 
 \textbf{Wording selects the reading, not the rate.} In the interlock pair the two orders authorise different branches, and models follow each literally; when the change was held fixed, three pairs showed no effect (Section~\ref{sec:rq4}). The practical lesson is narrower than ``write clearer orders'': naming the object, the condition and the exception removes an interpretation degree of freedom, but we did not measure a reduction in over-edits from doing so.
 
@@ -512,17 +514,13 @@ The interviews give the human shape of the same gap. Both engineers named the ob
 
 Both also failed on notation: neither could turn a window in scans into a time without the scan period, so one clause means 500\,ms at a 10\,ms cycle and 2\,s at 40\,ms---which is why the display carries both units.
 
-\textbf{Event-window contracts are worse for a nameable reason.} The 70.5\% on edge contracts is not a window-derivation failure: 19 of the 23 trigger-contract misses have a difference run outside the requirement's band, so what the licence lacks is the magnitude dimension, not a tighter window. Enforcing it is not free: on the same 522 cases the band buys 11 detections for 24 false alarms (25\% of the 96 controls)---24 of the 31 banded correct implementations, were the band on the licence---so magnitude stays on the requirement side.
+\textbf{Event-window contracts are worse for a nameable reason.} The 70.5\% on edge contracts is not a window failure: 19 of the 23 trigger-contract misses have a difference run outside the requirement's band, so what the licence lacks is the magnitude dimension, not a tighter window. Enforcing it buys 11 detections for 24 false alarms (25\% of the 96 controls)---24 of the 31 banded correct implementations, were the band on the licence---so magnitude stays on the requirement side.
 
 \subsection{Using, and designing for, a work point}
 
 A detector of this kind is a \emph{gate}, not a judge: it can block a change outside the licensed region and attach a reason code a human can audit, but it cannot say whether a change is \emph{good}, only whether it is in scope. Review is the gate organisations already run~\citep{sadowski2018}. The human signature remains the authority.
 
-The zero-false-alarm point is a choice, not a claim of superiority: where a false alarm costs a review slot, 8.4$\times$ is a reasonable default (1.9--18.5$\times$ over the uncertainty); where misses are catastrophic, the judge's 5\% step is rational.
-
-The first design decision is the \emph{licence width}, not the engine: activation sets the ceiling (44--59 of 96 entries for the BMC configurations), and at fixed activation, window coverage and then licensed-output width set the false-alarm rate (2.27 $\to$ 0\%, 2.08 $\to$ 2.2\%, 1.73 $\to$ 5.1\%).
-
-The strongest LLM judge is no straw man---97.0\% against our 92.9\%. The difference is the artefact: a judge returns a verdict, not a licence a human can read, diff and version; C7-AI shows the boundary is movable.
+The zero-false-alarm point is a choice, not a superiority claim: at 8.4$\times$ (1.9--18.5$\times$ over the uncertainty) a false alarm costs one review slot, and where misses are catastrophic the judge's 5\% step is rational. The first design decision is licence width, not the engine: activation sets the ceiling, then window coverage and licensed-output width set the false-alarm rate (2.27 $\to$ 0\%, 2.08 $\to$ 2.2\%, 1.73 $\to$ 5.1\%). The strongest LLM judge is no straw man---97.0\% against our 92.9\%---but it returns a verdict, not a licence a human can read, diff and version; C7-AI shows the boundary is movable.
 
 \section{Related Work}
 \label{sec:related}
