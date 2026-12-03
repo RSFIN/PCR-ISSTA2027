@@ -73,3 +73,27 @@
 
 - 已改：第一人称引语、work point 定义、§5.2 语法、§6.1 去重。
 - 未改：电报体（"Failures are typed, not silent." 等）——这是全文的节奏，保留最有力的几处；若审稿人坚持，下一轮统一改写成完整句，会增约 1 页，需同时删 §7 的重复段来腾页。
+
+## 七、补齐同步（用户复核后）
+
+上一版只改了 4 处 `2.5` 中的 1 处、3 处裸 `byte-identical` 中的 0 处，已全部补齐：
+
+**2.5 → 1.9（4 处）**
+- 摘要：`spans from $1.9$ to $18.5\times$`
+- §5.12 成本段：`1.9 times at the bound`
+- Fig. 4 图注：`($1.9\times$ at the bound)`
+- §7.2：`(1.9--18.5$\times$ over the uncertainty)`
+
+**byte-identical 加限定（3 处）**
+- §1.4、C3、§7.1 均改为 `the ten bottom-arm patches byte-identical to the reference`
+- 全稿不再有裸 `with byte-identical patches`（grep = 0）
+
+**Table 3**
+- 加 `n` 列（逐行 191–506，来自 `baseline_main_table.csv` 的 `n506`）
+- `b/c` 表头改为 `$b/c$ (counts)`，caption 补 `discordant counts, not a ratio`
+- caption 删掉 "per-row n in the artefact"，改为 "the $n$ column is the answered subset"
+
+**C3 选择效应**
+- §6.1 补：`Both arms used the same sampling settings, and the six and ten patches are the complete output of each arm.`——封住"6 条是筛出来的"这一替代解释，并与已承认的 template conformance 并列。
+
+编译：20 页、正文止 p18、38 引用、0 undefined、**0 Overfull**（9 列主表未溢出）。
