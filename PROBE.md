@@ -45,3 +45,22 @@ python eval/probe_extra.py --all        # the 7 hand-written ones: 6 VIOLATED, 1
 Operator-injected detection counts are in `corpus_auto/ext_*/notes.md`.
 The per-case output of the hand-written set is in
 `eval/probe_extra_20261202.tsv`.
+
+## Ports not in the probe
+
+Nine OSCAT units were ported. Five yield a guard/window licence and form the
+probe above. The other four are excluded, and the reason is the point:
+
+| unit | why it is not in the probe |
+|---|---|
+| `ALARM_2` | memory-type thresholds; the licence degrades to variable level (G0), 3 over-edits all `expected_miss` |
+| `HYST_1` | same G0 degradation, 2 over-edits |
+| `HYST_3` | same G0 degradation, 3 over-edits |
+| `SCALE` | a gain change produces no observable unlicensed difference on the traces |
+
+The subset also excludes several otherwise suitable units: `SIGNAL` and
+`INTERLOCK_4` use `BYTE`/`CASE`/arrays, `FT_TN16` uses arrays, `CTRL_PWM`
+instantiates a nested FB and uses `REAL`. The pool of units that are both
+verbatim-expressible and non-G0 is therefore small; the five above are the
+ones we could port without rewriting the logic.
+
