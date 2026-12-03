@@ -89,7 +89,7 @@
 - 全稿不再有裸 `with byte-identical patches`（grep = 0）
 
 **Table 3**
-- 加 `n` 列（逐行 191–506，来自 `baseline_main_table.csv` 的 `n506`）
+- 加 `n` 列（逐行 191–506，来自 `baseline_main_table.csv` 的 `n506`）；**L5-Qwen 是 505**（有 1 条 UNDETERMINED），不是 506——逐行 n 一加就暴露了这个，已修正。
 - `b/c` 表头改为 `$b/c$ (counts)`，caption 补 `discordant counts, not a ratio`
 - caption 删掉 "per-row n in the artefact"，改为 "the $n$ column is the answered subset"
 
