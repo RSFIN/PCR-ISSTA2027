@@ -97,3 +97,12 @@
 - §6.1 补：`Both arms used the same sampling settings, and the six and ten patches are the complete output of each arm.`——封住"6 条是筛出来的"这一替代解释，并与已承认的 template conformance 并列。
 
 编译：20 页、正文止 p18、38 引用、0 undefined、**0 Overfull**（9 列主表未溢出）。
+
+## 八、配对分母与 n 列对齐（n=505 带出的口径）
+
+- §5.7 补：**"Our method answers all 506; every other system is paired on the cases it answers, so the $n$ column of Table 3 is the McNemar denominator."**
+- §5.7 前一句：`compared on the 506 pairable cases` → **`each system's answered subset of the 506 pairable cases`**。
+- §5.9.1：`97.0\% against our 92.9\% on the 506-case set` → **`on the answered cases`**。
+- §5.9.4 的 `The 506-case set is balanced by construction` **保留**：它说的是语料平衡（506 = 246+260），不是配对分母，不与 n 列冲突。
+
+这样 Table 3 的 $n$ 从"新漏洞"变成"一致性资产"：每一行的 acc/McNemar 都用自己的回答集，我方 506 全答，其余按各自答出的 case 配对。`4.6e−03` 与 `97.03 / 96.84` 均与你手算一致。
