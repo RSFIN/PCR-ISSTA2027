@@ -58,3 +58,30 @@
 
 - 54.18%、8/8 Wilson 67.56%、24/96=25.0%、86/272=31.6%、43/(43+38)=53.1% —— 均一致。
 - 210+260=470/506=92.9%；65+31=96、168+78=246 两层恰为划分（评审建议在 Table 2 注加"partition"，**未加**，因注已接近满行，留待下一轮）。
+
+## 六、第二轮（同日，A–G）
+
+### A. "by construction" 已删——成立
+改为："the licence and the reference implementations are both read off the same sentence, so agreement is expected---what 0/96 shows is that the compiler did not under-read the order, not that the licence is precise."
+这样 0/96 从"恒真"变回"可测、但预期之内"，不再与 "bounds narrowness" 打架。
+
+### B. "several independent correct implementations" 已改——成立
+§5.7 确认是 **1:1**（96 程序 / 96 正确实现）。mitigation 改为：
+"the reference implementation is hand-written from the order rather than produced by the compiler, and ten behaviour-preserving rewrites exercise the same check from a different direction."
+不再描述一个不存在的语料。
+
+### C. "six other configurations" 已改——评审计数偏小
+从 `baseline_main_table.csv` 复核：19 行中除 OURS 外，**16 of 18** 行 FPR > 0（仅 C3、C1a 为 0）。评审说的"8"只覆盖主表 10 行。
+改为 **"all but two of the other 18 rows raise false alarms (0.7\% to 31.6\%)"**，避开行/配置的歧义。
+
+### D. "flagged" vs "outside the fragment" 已区分——成立
+改为：编译器接受该单，正确实现被报 **Violated（误报，不是弃权）**；该形状从适用域中排除，是**范围划定**而非运行时行为。并补 **"No order in the corpus is of this pure form"**（已核：2 条含"禁止"的是许可式改写，不是纯 restriction）。
+
+### E. §6.3 的悬空引用已修
+V5 那句改为指向 **§2.1**（licence 过宽，不是 restriction）；同段末尾 TOGGLE 的 "(Section 4.4)" 保留。
+
+### F. "four of five" 已删
+该句实际在 **§4.4**（不在 §6.3），已随 D 一并删除。§6.3 的分块分母（SEL2 10 / INTERLOCK 3 / DRIVER 1 / B_TRIG 2）已足以让读者看出 B_TRIG 是 0/2。
+
+### G. C5 总数已改
+改为 **"the remaining defects (14 more, 44 in total) were cosmetic"**，不再读成 30+44。
