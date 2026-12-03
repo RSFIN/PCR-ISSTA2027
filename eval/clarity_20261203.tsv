@@ -1,0 +1,9 @@
+pair	arm	n	violated	rate
+clamp_only	amb	30	0	0.000
+clamp_only	clear	30	1	0.033
+gate_hold	amb	30	0	0.000
+gate_hold	clear	30	0	0.000
+interlock_clamp	amb	30	29	0.967
+interlock_clamp	clear	30	0	0.000
+pump_softstart	amb	30	0	0.000
+pump_softstart	clear	30	0	0.000
