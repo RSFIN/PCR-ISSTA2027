@@ -60,3 +60,7 @@ Fig. 1 已重渲染并替换 `paper/figures/fig1.png`。
 - Table 3 图注删去 "Section 1.4"（该处只给了一个 17 族值），只指向 artefact。
 
 编译：正文仍止 p18、0 Overfull、0 undefined、38 引用。
+
+## Q3（rebuttal 提前落到正文）
+
+§1.3 改为："A refactoring that rewrites everything and changes nothing **must pass the same licence check**---and for a refactor $R(C)$ requires a **structural change**, not a zero-difference run." 这回答了"licensed 是受检查还是 ∈ L(C)"与"10 条纯重构为何 Contained"：它们过 L(C)（无行为差异），R(C) 由结构改动满足。

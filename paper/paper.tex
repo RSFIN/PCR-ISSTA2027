@@ -100,7 +100,7 @@ We formalise it as a containment problem. Given a program $P$, a work order $C$ 
 where $\mathrm{Diff}$ is the set of behavioural differences observed by executing both versions cycle by cycle on the same input distribution, and $L(C)$ is the \emph{licensed} region compiled from the order: which outputs may change, under which operating condition, and for how long. Three choices are deliberate and each has a cost we accept:
 
 \begin{itemize}
-\item \textbf{Behaviour, not text.} A refactoring that rewrites everything and changes nothing must be licensed; a one-token edit can still move an output.
+\item \textbf{Behaviour, not text.} A refactoring that rewrites everything and changes nothing must pass the same licence check---and for a refactor $R(C)$ requires a structural change, not a zero-difference run; a one-token edit can still move an output.
 \item \textbf{Containment, not equality.} Real changes almost always produce some difference; demanding equality would reject every correct patch.
 \item \textbf{Output-level and conditioned.} Hitting the right output under the wrong condition is still an over-edit. Magnitude is the third dimension: we derive a band for it (Section~\ref{sec:method}) and measure what it would separate (Section~\ref{sec:misses}), but the licence we evaluate does not enforce it.
 \end{itemize}
