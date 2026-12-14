@@ -39,10 +39,12 @@ recall 85.37%.
 ## Re-run attempt (2026-12-14)
 
 L5-QW-line was re-run on the three controls with the corrected patches
-(qwen3.8-max, 3 trials per case). The endpoint returned TRANSPORT_ERROR on
-6 of 9 trials (42 HTTP attempts, including a retry pass), so a majority could
-not be formed for c0194 and c0403. The valid trials were all CONTAINED
-(c0460: 2/2; c0403: 1/1); none was VIOLATED.
+(qwen3.8-max, 3 trials per case). Three passes (initial, retry, and a retry
+with timeout raised from 45 s to 180 s) still left 6 of 9 trials at
+TRANSPORT_ERROR---78 HTTP attempts in total---so a majority could not be
+formed for c0194 and c0403. The valid trials were all CONTAINED
+(c0460: 2/2; c0403: 1/1); none was VIOLATED. A one-line ping to the same
+endpoint returns 200, so this is request-specific, not a key or quota failure.
 
 Because the UNDETERMINED cells are transport failures rather than model
 abstentions, they are **not** written into the matrix: doing so would charge

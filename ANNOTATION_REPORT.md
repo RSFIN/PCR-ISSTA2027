@@ -126,4 +126,4 @@ C03/C04 是**同一模式**，不是孤例：
 
 ## LLM 重跑尝试（2026-12-14）
 
-L5-QW-line 用修正补丁重跑 3 例：6/9 trial 为 **TRANSPORT_ERROR**（42 次 HTTP，含一轮重试），c0194/c0403 凑不出多数票。有效 trial 全部 **CONTAINED**（c0460 2/2、c0403 1/1），**无 VIOLATED**。运输失败不写入矩阵（否则会把工具故障算成基线错误）；保留 pre-adjudication 判决与 3/86 上界。C-LS 未重跑（同一 endpoint）。
+L5-QW-line 用修正补丁重跑 3 例，共三轮（含 180s 超时重试）：仍 6/9 trial 为 **TRANSPORT_ERROR**（78 次 HTTP），c0194/c0403 凑不出多数票；同一 endpoint 单行 ping 为 200，是请求级失败而非 key/额度。有效 trial 全部 **CONTAINED**（c0460 2/2、c0403 1/1），**无 VIOLATED**。运输失败不写入矩阵（否则会把工具故障算成基线错误）；保留 pre-adjudication 判决与 3/86 上界。C-LS 未重跑（同一 endpoint）。
