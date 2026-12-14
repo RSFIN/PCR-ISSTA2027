@@ -46,9 +46,9 @@ A Work-Point Study of PLC Change Review}
 \begin{abstract}
 PLC change review asks a question that compilation, type checking and simulation do not: \emph{should this edit have landed here at all?} Coding agents almost always make the requested change, but on log-pruning tasks only 11--20\% of their edits match the scope the developer intended, and a single scan cycle of unintended output can move an actuator. Existing gates check whether the new code is legal; none checks whether the edit is within the scope the work order granted. We make the work order, not the program, the unit of verification.
 
-We compile the work order into an auditable licensed region---which outputs may change, under which operating condition, and for how long---and decide containment by cycle-accurate differential execution. On 96 PLC programs and 250 over-edit patches (246 observable) the procedure detects 92.3\% of cases whose boundary is statically expressible and 85.4\% corpus-wide, with zero false alarms in the 86 controls that can produce a difference (0/272 over the full suite), at 235\,ms per case and no API cost.
+We compile the work order into an auditable licensed region---which outputs may change, under which operating condition, and for how long---and decide containment by cycle-accurate differential execution. On 96 PLC programs and 250 over-edit patches (246 observable) the procedure detects 92.3\% of cases whose boundary is statically expressible and 85.4\% corpus-wide under $\hat{E}$, with zero false alarms in the 86 controls that can produce a difference (0/272 over the full suite), at 235\,ms per case and no API cost.
 
-An 18-configuration study places this result on a short Pareto frontier: the method is the only non-degenerate zero-false-alarm point, while the strongest LLM judge reaches 100\% recall only at 5.5\% false alarms, and is the better choice only above a cost ratio that our disclosed uncertainty spans from $1.9$ to $18.5\times$. A wording study bounds the claim: the pilot's 6/6 $\to$ 0/10 becomes 29/30 $\to$ 0/30 in replication, and the pair differs in which branch the two orders authorise; with the change held fixed, three pairs show no effect, so we report a boundary rather than a lever. What sets the frontier position is contract tightness---activation rate, window coverage and licensed-output width---not the decision engine.
+An 18-configuration study places this result on a short Pareto frontier: the method is the only non-degenerate zero-false-alarm point, while the strongest LLM judge reaches 100\% recall only at 5.5\% false alarms, and is the better choice only above a cost ratio that our disclosed uncertainty spans from $1.9$ to $18.5\times$. A wording study bounds the claim: the pilot's 6/6 $\to$ 0/10 becomes 29/30 $\to$ 0/30 in replication, and the pair differs in which branch the two orders authorise; with the change held fixed, three pairs show no effect, so we report a boundary rather than a lever. Among fully activated configurations, contract tightness sets the frontier position; engine coverage sets the activation ceiling.
 \end{abstract}
 
 \maketitle
@@ -132,7 +132,7 @@ semantic contrast, not a clarity manipulation (Section~\ref{sec:rq4}).}
 \textbf{The method is the zero-false-alarm point of a short frontier.}
 It detects \textbf{85.4\%} of observable over-edits (210/246) under the fixed trace set $\hat{E}$, and
 \textbf{92.3\%} (155/168) on the statically expressible layer, with
-\textbf{0/86 false alarms}---the controls that can raise one (0/272 over the full suite; Wilson bound 4.3\%). No configuration achieves a better recall at FPR $\le$ 1\%. We call the operating point a method occupies its \emph{work point}.
+\textbf{0/86 false alarms}---the controls that can raise one (0/272 over the full suite; Wilson bound 4.3\%~\citep{wilson}). No configuration achieves a better recall at FPR $\le$ 1\%. We call the (recall, FPR) pair a method occupies under a fixed trace distribution, contract and abstention policy its \emph{work point}.
 
 \textbf{On accuracy, two baselines are better---and we say so.} A Qwen-based LLM judge reaches 97.0\% correct against our 92.9\% (Holm $p = 9.2\mathrm{e}{-03}$ over the eight table rows, $3.2\mathrm{e}{-02}$ over all 17); the AI-contract arm reaches 96.8\% (uncorrected $p = 4.5\mathrm{e}{-03}$); a third, C-LS, is nominally higher (95.2\%, $n=503$) but not significant (McNemar $p=0.16$). They buy this with 5.1--5.5\% false alarms, \ie 49--53 false alarms per 1,000 changes at a 4.3\% prevalence, where our method has none. The cost boundary is explicit: the strongest LLM judge is the better choice only when a missed over-edit costs more than $\mathbf{8.4\times}$ a false alarm ($1.9$--$18.5\times$ over the uncertainty).
 
@@ -142,7 +142,7 @@ It detects \textbf{85.4\%} of observable over-edits (210/246) under the fixed tr
 
 \noindent\textbf{C1 --- A decision procedure that compiles its own specification.} We compile $L(C)$ from the order into a licensed region (licensed outputs $\times$ operating condition $\times$ time window) plus a requirement that the change actually occur, and decide by cycle-accurate differential execution on a fixed input distribution. The verdict is four-valued---\textsc{Violated}, \textsc{Incomplete}, \textsc{Contained}, \textsc{Undetermined}---with a reason code, and abstention is reported rather than folded into recall. The requirement bound does \textbf{not} add recall; it rejects empty and no-op patches and supplies the reason code for under-licensing. We state that rather than claim a two-sided gain.
 
-\noindent\textbf{C2 --- A work-point map, and the licence as the knob that sets it.} Across the 19 reported rows the (FPR, recall) frontier has three points, and the position is set by three contract properties: \textbf{activation rate}, \textbf{window coverage} and \textbf{licensed-output width}. Activation caps the bounded-model-checking configurations at 68.3\% recall (44--59 of 96 entries expressible); at full activation, window coverage separates the 15-entry contract (68.7\%) from the two that window 31 entries (85.4\% and 98.8\%); and at equal coverage a narrower licensed output buys the last points of recall at a 5.1\% false-alarm rate. The lever is the licence, not the engine: changing the property source under the same BMC engine leaves recall identical (68.3\% $\to$ 68.3\%), and changing the trace generator moves it by 1.2 points.
+\noindent\textbf{C2 --- A work-point map, and the licence as the knob that sets it.} Across the 19 reported rows the (recall, FPR) frontier has three points. Two contract properties order it---window coverage and licensed-output width---and one engine property sets its ceiling: activation caps the BMC configurations at 68.3\% recall (44--59 of 96 entries expressible). At full activation, window coverage separates the 15-entry contract (68.7\%) from the two that place a window on 31 entries (85.4\% and 98.8\%); at equal coverage a narrower licensed output buys the last points of recall at a 5.1\% false-alarm rate. Among fully activated configurations the lever is the licence, not the engine: changing the property source under the same BMC engine leaves recall identical (68.3\% $\to$ 68.3\%), and changing the trace generator moves it by 1.2 points.
 
 \noindent\textbf{C3 --- A boundary: wording selects the reading, the licence judges it.} Two orders can compile to the same $(A,G,W)$ while authorising different branches; models follow each literally, and the licence flags one reading (\textbf{29/30 vs 0/30}, Section~\ref{sec:rq4}). When the change is held fixed and only the wording is degraded, three pairs show no effect (0/30 vs 0/30, 0/30 vs 0/30, 0/30 vs 1/30). The residual failure under clear orders---\emph{bypass-key substitution}---is a property of the change, not of the wording: \textbf{20 of 123} samples (16\%) under-license.
 
@@ -250,11 +250,11 @@ An earlier labelling conflated ``the change was not made'' with ``the change was
 
 \subsection{Three units of analysis, and which one carries the claim}
 
-We report every result at three units and never at one alone: a \textbf{point} (a scan index and output where the versions differ), an \textbf{event} (one occurrence of the operating condition the order names), and a \textbf{program/patch} (one $(P,C,P')$ triple, detected if \emph{any} trace exposes an unlicensed difference). The three disagree systematically: sampling outputs every fifth scan costs \textbf{4.9 points} of patch-level recall (80.5\% vs 85.4\%, McNemar $b=12$, $c=0$, exact $p=0.00049$) while being invisible at case level; another PLC benchmark reports the same phase-dependence: checking every fifth scan misses 21.66\% of the failures that per-scan comparison catches~\citep{cyclebench}--- and a point-level precision of 0.989 in our pilot coexisted with false alarms on 2 of 6 programs. We therefore fix patch-level recall as the primary number, report event-level recall only on the 31 of 96 programs with a countable event, and treat point-level precision as a diagnostic of contract looseness, never as evidence of quality.
+We report every result at three units and never at one alone: a \textbf{point} (a scan index and output where the versions differ), an \textbf{event} (one occurrence of the operating condition the order names), and a \textbf{case/patch} (one program--order pair with one candidate implementation; detected if \emph{any} trace exposes an unlicensed difference). The three disagree systematically: sampling outputs every fifth scan costs \textbf{4.9 points} of patch-level recall (80.5\% vs 85.4\%, McNemar $b=12$, $c=0$, exact $p=0.00049$) while being invisible at case level; another PLC benchmark reports the same phase-dependence: checking every fifth scan misses 21.66\% of the failures that per-scan comparison catches~\citep{cyclebench}--- and a point-level precision of 0.989 in our pilot coexisted with false alarms on 2 of 6 programs. We therefore fix patch-level recall as the primary number, report event-level recall only on the 31 of 96 programs with a countable event, and treat point-level precision as a diagnostic of contract looseness, never as evidence of quality.
 
 \subsection{The input distribution is part of the method, not part of the setup}
 
-A verdict is a function of the programs, the contract \textbf{and the input distribution}. We measure this rather than assume it away: the same detector on the same over-edited patch reports \textbf{40/40} on plant-consistent traces and \textbf{6/40} on unconstrained random traces, because the violation is only observable when consecutive events are separated by more than the hold time---a property of the workload, not of the code. An out-of-distribution trace set costs \textbf{5.7 points} of recall (79.7\% vs 85.4\%), while the environment assumption $\hat{E}$ does not reduce false alarms (0 $\to$ 0); its job is to make the recall denominator well defined. $\hat{E}$ is published as a first-class artefact (generator, fixed seeds, 40 \texttt{crc32(name)} and 8 directed traces per program) and named in every recall claim; a recall number without a distribution is not comparable across systems.
+A verdict is a function of the programs, the contract \textbf{and the input distribution}. We measure this rather than assume it away: the same detector on the same over-edited patch reports \textbf{40/40} on plant-consistent traces and \textbf{6/40} on unconstrained random traces, because the violation is only observable when consecutive events are separated by more than the hold time---a property of the workload, not of the code. An out-of-distribution trace set costs \textbf{5.7 points} of recall (79.7\% vs 85.4\%), while the environment assumption $\hat{E}$ does not reduce false alarms (0 $\to$ 0); its job is to make the recall denominator well defined. $\hat{E}$ is published as a first-class artefact (generator, fixed seeds, 40 \texttt{crc32(name)} and 2--8 directed traces per program) and named in every recall claim; a recall number without a distribution is not comparable across systems.
 
 \subsection{The verified property is \emph{unlicensed} difference, not difference}
 \label{sec:misses}
@@ -299,7 +299,7 @@ Event-window contracts & contracts containing an \texttt{edge} trigger, 31/96 pr
 \label{tab:layers}
 \end{table}
 
-The 21.8-point gap between the claim layer and the event-window layer is \textbf{not} window derivation: all 23 trigger-contract misses sit in this layer, and 19 of them have a difference run outside the requirement's band, so the missing dimension is magnitude rather than time.
+The 21.8-point gap between the claim layer and the event-window layer is \textbf{not} window derivation: all 23 trigger-contract misses sit in this layer, and all 23 have a difference run outside the requirement's band (19 on the longest run, 4 only on a shorter one), so the missing dimension is magnitude rather than time.
 
 The applicability domain is stated in Section~2.3 as five principles, each fixed before the results; two are load-bearing here. Conditions three and four are the same ones that generated the \textsc{Undetermined} reason codes during the run, and both supporting measurements---the 20--220 scan grey zone and the 31/96 programs with countable trigger edges---predate the main experiment. The domain is therefore a principle and not a post-hoc filter.
 
@@ -320,7 +320,7 @@ We do \textbf{not} claim higher accuracy than an LLM judge: our own comparison p
 
 \subsection{RQ1 --- Under a zero-false-alarm constraint, how much does a compiled licence detect?}
 
-\textbf{Answer: 210/246 = 85.4\% corpus-wide, 155/168 = 92.3\% on the statically expressible layer, with 0/86 false alarms} on the controls that can raise one (0/272 overall; Wilson bound 4.3\%), at 235\,ms p50 per case and zero API cost.
+\textbf{Answer: 210/246 = 85.4\% corpus-wide under $\hat{E}$, 155/168 = 92.3\% on the statically expressible layer, with 0/86 false alarms} on the controls that can raise one (0/272 overall; Wilson bound 4.3\%), at 235\,ms p50 per case and zero API cost.
 
 The two numbers are not interchangeable. The 92.3\% layer contains the 65 programs whose licensed boundary is statically expressible and is the number we claim; 85.4\% is the complete measurement over all 96. Event-window programs account for the gap: 55/78 = 70.5\%, reported separately and not claimed. The 36 misses are analysed in Section~\ref{sec:misses}: all have an over-permissive upper bound, and none is a data defect.
 
@@ -353,7 +353,7 @@ L5-Qwen line-by-line & L & 100.0 & 5.5 & 97.0 & 505 & 15/36 & $4.6\mathrm{e}{-03
 \textit{C7-AI (reference)} & R & \textit{98.8} & \textit{5.1} & \textit{96.8} & \textit{506} & \textit{13/33} & \textit{$4.5\mathrm{e}{-03}$} & --- \\
 \bottomrule
 \end{tabular}
-\caption{Main comparison. Recall is over 246 observable over-edits, FPR over 272 controls; the $n$ column is the answered subset on which accuracy and McNemar are computed (abstentions and the 16 expected-miss cases excluded). $b/c$ are discordant counts, not a ratio. The Holm family has 8 members (the 17-family values are in Section~1.4 and the artefact). Groups: F formal\slash differential, S static, L LLM judge, R reference arm.}
+\caption{Main comparison; pairs are (recall, FPR). Recall is over 246 observable over-edits, FPR over 272 controls; the $n$ column is the answered subset on which accuracy and McNemar are computed (abstentions and the 16 expected-miss cases excluded). $b/c$ are discordant counts, not a ratio. The Holm family has 8 members (the 17-family values are in Section~1.4 and the artefact). Groups: F formal\slash differential, S static, L LLM judge, R reference arm.}
 \label{tab:main}
 \end{table}
 
@@ -362,7 +362,7 @@ Two rows run against the narrative. \textbf{L5-Qwen and C7-AI have higher accura
 \subsubsection{The frontier has three points}
 
 \begin{sloppypar}
-On the (FPR, recall) plane the 19 rows leave three non-dominated points. Ours is one, at 0/86 false alarms (0/272 over the full suite) and 85.4\% recall; the other two are C7-AI (5.1\%, 98.8\%) and L5-Qwen (5.5\%, 100\%). Everything else is dominated, including the three contract-bearing formal\slash differential configurations---\allowbreak C4 (2.9\%, 68.3\%), C5 (0.7\%, 68.3\%), C7 (2.2\%, 68.7\%)\allowbreak---which are worse than ours on \textbf{both} axes; C6 and C-SD buy recall only with a 30\% false-alarm rate. The frontier is a staircase with two steps, and no configuration reaches 95\% recall at 1\% FPR. That absence is itself a finding: the mechanisms that buy recall also release false alarms, so the trade-off is not smooth (Figure~\ref{fig:workpoint}).
+On the (recall, FPR) plane the 19 rows leave three non-dominated points. Ours is one, at 85.4\% recall and 0/86 false alarms (0/272 over the full suite); the other two are C7-AI (98.8\%, 5.1\%) and L5-Qwen (100\%, 5.5\%). Everything else is dominated, including the three contract-bearing formal\slash differential configurations---\allowbreak C4 (68.3\%, 2.9\%), C5 (68.3\%, 0.7\%), C7 (68.7\%, 2.2\%)\allowbreak---which are worse than ours on \textbf{both} axes; C6 and C-SD buy recall only with a 30\% false-alarm rate. The frontier is a staircase with two steps, and no configuration reaches 95\% recall at 1\% FPR. That absence is itself a finding: the mechanisms that buy recall also release false alarms, so the trade-off is not smooth (Figure~\ref{fig:workpoint}).
 \end{sloppypar}
 
 \begin{figure}[htbp]
@@ -415,7 +415,7 @@ The 506-case set is balanced by construction; deployment prevalence is not. Our 
 
 \subsection{RQ3 --- What moves the work point: the engine or the contract?}
 
-Five controlled contrasts point to contract tightness, not the engine.
+Five controlled contrasts separate the engine ceiling from the contract position.
 
 \textbf{Contract on/off, same engine.} C6 (no contract) is 100\% / 31.6\%; C7 (manual contract) 68.7\% / 2.2\%: the contract removes 93\% of the false alarms and costs 31 points of recall.
 
@@ -447,7 +447,7 @@ C7-AI (AI contract) & 86/96 & 1.73 & 31 (32.3\%) & 213.7 & 1 \\
 \label{tab:tight}
 \end{table}
 
-Two quantities explain most of the variance. \textbf{Activation rate} separates the BMC configurations: C4 activates 59/96 entries and C5 44/96, so more than a third of the corpus is \textsc{Undetermined} before any judgement is made, and that is the 68\% ceiling. \textbf{Window coverage} then separates the manual contract from the rest: C7 windows 15 entries and sits at 68.7\%, while ours and C7-AI window 31 and reach 85.4\% and 98.8\%. \textbf{Licensed-output width} (mean allowed outputs per active entry) then orders the false-alarm rate: 2.27 (ours) $\to$ 0\%, 2.08 (C7) $\to$ 2.2\%, 1.73 (C7-AI) $\to$ 5.1\%; at equal coverage, the shorter window (213.7 against 375.3 scans) is what buys C7-AI its last 13 points of recall. The work point is a property of how wide a licence the contract draws, not of the model or the solver.
+Two quantities order the table. \textbf{Activation rate} separates the BMC configurations: C4 activates 59/96 entries and C5 44/96, so more than a third of the corpus is \textsc{Undetermined} before any judgement is made, and that is the 68\% ceiling. \textbf{Window coverage} then separates the manual contract from the rest: C7 places a window on 15 entries and sits at 68.7\%, while ours and C7-AI place a window on 31 and reach 85.4\% and 98.8\%. \textbf{Licensed-output width} (mean allowed outputs per active entry) then orders the false-alarm rate: 2.27 (ours) $\to$ 0\%, 2.08 (C7) $\to$ 2.2\%, 1.73 (C7-AI) $\to$ 5.1\%; at equal coverage, the shorter window (213.7 against 375.3 scans) is what buys C7-AI its last 13 points of recall. Among fully activated rows, the work point is a property of how wide a licence the contract draws, not of the model or the solver.
 
 \subsection{RQ4 --- Does order wording move the violation rate?}
 \label{sec:rq4}
@@ -456,7 +456,7 @@ Two quantities explain most of the variance. \textbf{Activation rate} separates 
 
 \subsection{What the evaluation establishes, and what it does not}
 
-\textbf{Establishes}: a zero-false-alarm operating point at 85.4\% recall (92.3\% on the claim layer), reproducible from a fixed trace set at zero API cost; a three-point Pareto frontier over the 19 reported rows with a cost boundary at $c_{\mathrm{FN}}/c_{\mathrm{FP}}=8.4\times$ ($1.9$--$18.5\times$ over the disclosed uncertainty); a mechanism---the work point is set by contract tightness, not by the engine or the model; and a boundary: wording selects the reading, but three pairs in which the change is held fixed show no effect on the over-edit rate.
+\textbf{Establishes}: a zero-false-alarm operating point at 85.4\% recall (92.3\% on the claim layer), reproducible from a fixed trace set at zero API cost; a three-point Pareto frontier over the 19 reported rows with a cost boundary at $c_{\mathrm{FN}}/c_{\mathrm{FP}}=8.4\times$ ($1.9$--$18.5\times$ over the disclosed uncertainty); a mechanism---engine coverage sets the activation ceiling; among fully activated configurations, contract tightness sets the work point; and a boundary: wording selects the reading, but three pairs in which the change is held fixed show no effect on the over-edit rate.
 
 \textbf{Does not establish} superior accuracy: L5-Qwen is better on the balanced set (97.0\% vs 92.9\%, Holm $p=9.2\mathrm{e}{-03}$), and C-LS is nominally higher (95.2\%, $p=0.16$) but not significant; the abstract does not claim otherwise. Nor an independent human baseline: the A1 and L6 sets have one AI-assisted annotator each, so L6 (26/30) is a single-reviewer reference point. The C5 and C7 acceptance caveats are stated in Section~\ref{sec:threats}.
 
@@ -514,7 +514,7 @@ The interviews give the human shape of the same gap. Both engineers named the ob
 
 Both also failed on notation: neither could turn a window in scans into a time without the scan period, so one clause means 500\,ms at a 10\,ms cycle and 2\,s at 40\,ms---which is why the display carries both units.
 
-\textbf{Event-window contracts are worse for a nameable reason.} The 70.5\% on edge contracts is not a window failure: 19 of the 23 trigger-contract misses have a difference run outside the requirement's band, so what the licence lacks is the magnitude dimension, not a tighter window. Enforcing it buys 11 detections for 24 false alarms (25\% of the 96 controls)---24 of the 31 banded correct implementations, were the band on the licence---so magnitude stays on the requirement side.
+\textbf{Event-window contracts are worse for a nameable reason.} The 70.5\% on edge contracts is not a window failure: all 23 trigger-contract misses have a difference run outside the requirement's band (19 on the longest, 4 only on a shorter one), so what the licence lacks is the magnitude dimension, not a tighter window. Enforcing it buys 11 detections for 24 false alarms (25\% of the 96 controls)---24 of the 31 banded correct implementations, were the band on the licence---so magnitude stays on the requirement side.
 
 \subsection{Using, and designing for, a work point}
 
