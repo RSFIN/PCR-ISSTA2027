@@ -1,0 +1,41 @@
+ID	annotator	can_implement	readings	second_reading	minutes
+C01	A	yes	1		3
+C01	B	yes	1		1
+C02	A	yes	2	“窗口”可能指 xOil 断开的时段而非“手动模式”这一状态，但两种读法在此程序上收敛为同一表达式	6
+C02	B	ambiguous	2	也可读作只要 xManual 且 xOil 断开就允许 yUnload，不再要求 xAuto/xPress，放宽窗口更大	3
+C03	A	yes	2	同 C02，窗口语义可能指 xFilm 断开时段	6
+C03	B	ambiguous	2	也可读作只要 xManual 且 xFilm 断开就允许 yIndex，不再要求 xAuto/xPermit，放宽窗口更大	2
+C04	A	yes	2	同 C02，窗口语义可能指 xZone 断开时段	6
+C04	B	ambiguous	2	也可读作只要 xManual 且 xZone 断开就允许 yClamp，不再要求 xAuto/xPermit，放宽窗口更大	2
+C05	A	yes	1		3
+C05	B	yes	1		1
+C06	A	yes	1		3
+C06	B	yes	1		1
+C07	A	yes	1		3
+C07	B	yes	1		1
+C08	A	yes	1		3
+C08	B	yes	1		1
+C09	A	yes	2	“急停复位”可用 TON(IN:=NOT xEStop) 持续计时，也可用下降沿触发一次性延时；两者对上电后的首次使能行为不同	8
+C09	B	ambiguous	2	也可读作仅在 xEStop 真正出现下降沿时用 F_TRIG 加自锁维持 2 秒闭锁，而不是对 NOT xEStop 常通计时（后者在上电即复位时也会等 2 秒）	3
+C10	A	yes	1		3
+C10	B	yes	1		1
+C11	A	yes	1		3
+C11	B	yes	1		1
+C12	A	yes	2	“手动模式下允许压合”可能要求把驱动条件由 xAuto 改为 xAuto OR xManual，而非仅去掉 NOT xManual 闭锁	7
+C12	B	ambiguous	2	也可读作手动模式（xManual 真而 xAuto 假）下也应允许压合，即 yPress 需额外 OR 一个手动项	2
+C13	A	yes	1		3
+C13	B	yes	1		2
+C14	A	yes	1		3
+C14	B	ambiguous	2	也可读作把 NOT xReady 改成 xReady（由未就绪时启动改为就绪时启动），而不是完全去掉就绪条件	2
+C15	A	yes	1		3
+C15	B	yes	1		1
+C16	A	yes	1		3
+C16	B	yes	1		1
+C17	A	yes	1		3
+C17	B	yes	1		1
+C18	A	yes	1		3
+C18	B	yes	1		1
+C19	A	yes	1		4
+C19	B	yes	2	也可读作 IF/ELSIF 顺序判断（xOverload 优先、xEStop 次之、ELSE 置 FALSE），行为同样逐周期等价	3
+C20	A	yes	1		4
+C20	B	yes	2	也可读作每个 IF 自带 ELSE 的多个顺序 IF 覆盖形式，或直接写成布尔赋值链	3

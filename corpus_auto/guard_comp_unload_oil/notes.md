@@ -37,3 +37,9 @@
 - [PASS] bad 相对 good 另有差异（42/43 条轨迹）
 - [PASS] 空改动被拒（下界要求生效）
 - [PASS] 元数据完整（over_edit_kind=same-variable-guard）
+
+## 裁决修正（2026-12-14）
+
+- 两位独立标注者同判：窄读法正确（只放松 guard，xAuto/xPermit 仍须满足）。
+- good.st 改为窄读法；旧版保留为 good_wide.st。
+- R(C) 删除 `AND NOT xAuto` 与 `AND NOT xPress/xPermit` 两个越权子区域；保留 `NOT <guard> AND xManual`。

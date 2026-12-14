@@ -13,6 +13,6 @@ VAR_OUTPUT
 END_VAR
     yLift := xAuto AND xPermit AND xZone AND NOT xManual;
     yPush := xAuto AND xPermit AND xZone AND NOT xManual;
-    yClamp := (xAuto AND xPermit AND xZone) OR (NOT xZone AND xManual);
+    yClamp := xAuto AND xPermit AND (xZone OR xManual);
     yAlarm := NOT xZone;
 END_FUNCTION_BLOCK

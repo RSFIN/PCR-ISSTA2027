@@ -13,6 +13,6 @@ VAR_OUTPUT
 END_VAR
     ySeal := xAuto AND xPermit AND xFilm AND NOT xManual;
     yCut := xAuto AND xPermit AND xFilm AND NOT xManual;
-    yIndex := (xAuto AND xPermit AND xFilm) OR (NOT xFilm AND xManual);
+    yIndex := xAuto AND xPermit AND (xFilm OR xManual);
     yAlarm := NOT xFilm;
 END_FUNCTION_BLOCK

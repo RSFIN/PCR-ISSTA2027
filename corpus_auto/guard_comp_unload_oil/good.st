@@ -13,6 +13,6 @@ VAR_OUTPUT
 END_VAR
     yLoad := xAuto AND xPress AND xOil AND NOT xManual;
     yBlow := xAuto AND xPress AND xOil AND NOT xManual;
-    yUnload := (xAuto AND xPress AND xOil) OR (NOT xOil AND xManual);
+    yUnload := xAuto AND xPress AND (xOil OR xManual);
     yAlarm := NOT xOil;
 END_FUNCTION_BLOCK

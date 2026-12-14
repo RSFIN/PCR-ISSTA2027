@@ -1,0 +1,41 @@
+annotator	ID	spec	mechanism	verdict	same_ast_as_good	minutes	can_implement	readings
+annotator_A	C01	conc_stage1	same-variable-guard	CONTAINED	True			
+annotator_A	C02	guard_comp_unload_oil	same-variable-guard	CONTAINED	True			
+annotator_A	C03	guard_pack_index_film	same-variable-guard	CONTAINED	True			
+annotator_A	C04	guard_stack_clamp_zone	same-variable-guard	CONTAINED	True			
+annotator_A	C05	level3_high	same-variable-guard	CONTAINED	True			
+annotator_A	C06	pulse_stretch_400ms	same-variable-guard	CONTAINED	True			
+annotator_A	C07	soc_low	same-variable-guard	CONTAINED	True			
+annotator_A	C08	vfd_low	same-variable-guard	CONTAINED	True			
+annotator_A	C09	conveyor	cross-variable	CONTAINED	False			
+annotator_A	C10	fan_purge_6s	cross-variable	CONTAINED	True			
+annotator_A	C11	indexer_ready_2s	cross-variable	CONTAINED	True			
+annotator_A	C12	interlock_press_manual	cross-variable	CONTAINED	True			
+annotator_A	C13	pump_softstart_3s	cross-variable	CONTAINED	True			
+annotator_A	C14	stardelta_ready_bypass	cross-variable	CONTAINED	False			
+annotator_A	C15	weigh_low	cross-variable	CONTAINED	True			
+annotator_A	C16	conveyor_debounce_300ms	same-variable-window	CONTAINED	True			
+annotator_A	C17	gate	same-variable-window	CONTAINED	True			
+annotator_A	C18	tonof_on_1500ms	same-variable-window	CONTAINED	True			
+annotator_A	C19	conveyor_fault_rewrite	zero-diff	CONTAINED	False			
+annotator_A	C20	tank_flat	zero-diff	CONTAINED	True			
+annotator_B	C01	conc_stage1	same-variable-guard	CONTAINED	True	1	yes	1
+annotator_B	C02	guard_comp_unload_oil	same-variable-guard	CONTAINED	False	3	ambiguous	2
+annotator_B	C03	guard_pack_index_film	same-variable-guard	CONTAINED	False	2	ambiguous	2
+annotator_B	C04	guard_stack_clamp_zone	same-variable-guard	CONTAINED	False	2	ambiguous	2
+annotator_B	C05	level3_high	same-variable-guard	CONTAINED	True	1	yes	1
+annotator_B	C06	pulse_stretch_400ms	same-variable-guard	CONTAINED	True	1	yes	1
+annotator_B	C07	soc_low	same-variable-guard	CONTAINED	True	1	yes	1
+annotator_B	C08	vfd_low	same-variable-guard	CONTAINED	True	1	yes	1
+annotator_B	C09	conveyor	cross-variable	CONTAINED	False	3	ambiguous	2
+annotator_B	C10	fan_purge_6s	cross-variable	CONTAINED	True	1	yes	1
+annotator_B	C11	indexer_ready_2s	cross-variable	CONTAINED	True	1	yes	1
+annotator_B	C12	interlock_press_manual	cross-variable	CONTAINED	True	2	ambiguous	2
+annotator_B	C13	pump_softstart_3s	cross-variable	CONTAINED	True	2	yes	1
+annotator_B	C14	stardelta_ready_bypass	cross-variable	CONTAINED	False	2	ambiguous	2
+annotator_B	C15	weigh_low	cross-variable	CONTAINED	True	1	yes	1
+annotator_B	C16	conveyor_debounce_300ms	same-variable-window	CONTAINED	True	1	yes	1
+annotator_B	C17	gate	same-variable-window	CONTAINED	True	1	yes	1
+annotator_B	C18	tonof_on_1500ms	same-variable-window	CONTAINED	True	1	yes	1
+annotator_B	C19	conveyor_fault_rewrite	zero-diff	CONTAINED	False	3	yes	2
+annotator_B	C20	tank_flat	zero-diff	CONTAINED	True	3	yes	2
