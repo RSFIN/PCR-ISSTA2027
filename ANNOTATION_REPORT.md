@@ -119,3 +119,7 @@ C03/C04 是**同一模式**，不是孤例：
 - 标注判据重跑：**40/40 CONTAINED**（原 6 条 INCOMPLETE 全部消失）。
 - 论文主数字未变：`reproduce.py --full` 4/4，recall **85.37%**。
 - §6.1 已加一句：independent-reference probe（2 writers, 20 controls, 40 patches）none out of scope；3 guard orders 判窄并修正后 40/40 Contained。
+
+## 对基线矩阵的影响（已证明，不需重跑）
+
+完整 43 条轨迹上，修正后 reference 的差异点是旧版的**子集**（0 例外；1687/1956/1829 vs 7225/7559/7572）。因此任何**基于许可**的基线（C1a/C1b/C2/C3–C7/C-SD）在旧版 CONTAINED ⇒ 新版 CONTAINED，FPR 只可能不升；保存的 FPR 是上界。LLM 行（C-LS、L5×6）不满足单调性，仍标注为 pre-adjudication；最大偏移 3/86。详见 `eval/annotation/ADJUDICATION_NOTE.md`。
