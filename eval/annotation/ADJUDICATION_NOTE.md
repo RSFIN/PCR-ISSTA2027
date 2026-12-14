@@ -35,3 +35,19 @@ any shift is bounded by 3/86 ≈ 3.5 points. They are marked as
 The three controls remain CONTAINED under the corrected references; the 40-patch
 annotation probe is 40/40 CONTAINED. `reproduce.py --full` still reports
 recall 85.37%.
+
+## Re-run attempt (2026-12-14)
+
+L5-QW-line was re-run on the three controls with the corrected patches
+(qwen3.8-max, 3 trials per case). The endpoint returned TRANSPORT_ERROR on
+6 of 9 trials (42 HTTP attempts, including a retry pass), so a majority could
+not be formed for c0194 and c0403. The valid trials were all CONTAINED
+(c0460: 2/2; c0403: 1/1); none was VIOLATED.
+
+Because the UNDETERMINED cells are transport failures rather than model
+abstentions, they are **not** written into the matrix: doing so would charge
+the baseline with an error it did not make. The pre-adjudication verdicts for
+the three rows are retained, with the 3/86 bound stated above.
+
+C-LS was not re-run (same endpoint; the transport failures make a second
+15-minute attempt unlikely to complete).
