@@ -46,3 +46,17 @@ Fig. 1 已重渲染并替换 `paper/figures/fig1.png`。
 
 - **PDF 文本层的 "105"/"Eˆ"/"UndeteRmined"**：这是 `\textsc` 与小字号的字体映射问题，视觉正常；改它要换字体/编码，风险高于收益，留到 camera-ready。
 - **Table 2 role 列过窄、Table 3 表头单位、Fig. 4 y 轴命名、Fig. 5 "deployment prior"**：都是排版级；本轮零页余量，未动。若最终排版有 1–2 行余量，优先补 Table 3 的 "%" 与 Fig. 4 的 y 轴。
+
+## 追加（用户二次核对后）
+
+- **Fig. 1 图内**：去掉 `pilot 6/6 → 0/10` 的箭头式记法，改为并列标签
+  `order A (manual): 6/6  ·  order B (automatic): 0/10  ·  licence identical`；
+  两个 verdict 仍标 `VIOLATED pilot 6/6` / `CONTAINED pilot 0/10`。重渲染已替换 `figures/fig1.png`。
+- **Table 3 表头**：`recall (%) / FPR (%) / acc. (%)`。
+- **Table 5 表头**：`mean allowed outputs`、`windowed entries`、`mean window (scans)`、`tol on L (entries)`。
+- **Fig. 5**：图内 `deployment prior 4.3%` → `exploratory 4.3%`，与 §5.9.4/§6.1 一致。
+- **§5.9.4**：4.3% 双义拆成 $\hat\pi=17/395$（流行率）与 $\bar f_{\max}=4.3\%$（0/86 Wilson 上界）。
+- **Fig. 4 图注**：点名 y 轴为 "False alarms per 1,000 changes"。
+- Table 3 图注删去 "Section 1.4"（该处只给了一个 17 族值），只指向 artefact。
+
+编译：正文仍止 p18、0 Overfull、0 undefined、38 引用。

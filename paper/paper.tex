@@ -339,7 +339,7 @@ We answer in three steps: the full table, the Pareto frontier, and the cost boun
 \setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{@{}l l r r r r r r r@{}}
 \toprule
-configuration & grp & recall & FPR & acc. & $n$ & $b/c$ (counts) & $p$ & $p_{\mathrm{Holm}}$ \\
+configuration & grp & recall (\%) & FPR (\%) & acc. (\%) & $n$ & $b/c$ (counts) & $p$ & $p_{\mathrm{Holm}}$ \\
 \midrule
 \textbf{ours} & --- & \textbf{85.4} & \textbf{0.0} & 92.9 & 506 & --- & --- & --- \\
 C3 BMC runtime & F & 0.0 & 0.0 & 38.7 & 191 & 101/0 & $7.9\mathrm{e}{-31}$ & $6.3\mathrm{e}{-30}$ \\
@@ -353,7 +353,7 @@ L5-Qwen line-by-line & L & 100.0 & 5.5 & 97.0 & 505 & 15/36 & $4.6\mathrm{e}{-03
 \textit{C7-AI (reference)} & R & \textit{98.8} & \textit{5.1} & \textit{96.8} & \textit{506} & \textit{13/33} & \textit{$4.5\mathrm{e}{-03}$} & --- \\
 \bottomrule
 \end{tabular}
-\caption{Main comparison; pairs are (recall, FPR). Recall is over 246 observable over-edits, FPR over 272 controls; the $n$ column is the answered subset on which accuracy and McNemar are computed (abstentions and the 16 expected-miss cases excluded). $b/c$ are discordant counts, not a ratio. The Holm family has 8 members (the 17-family values are in Section~1.4 and the artefact). Groups: F formal\slash differential, S static, L LLM judge, R reference arm.}
+\caption{Main comparison; pairs are (recall, FPR). Recall is over 246 observable over-edits, FPR over 272 controls; the $n$ column is the answered subset on which accuracy and McNemar are computed (abstentions and the 16 expected-miss cases excluded). $b/c$ are discordant counts, not a ratio. The Holm family has 8 members (the 17-family values are in the artefact). Groups: F formal\slash differential, S static, L LLM judge, R reference arm.}
 \label{tab:main}
 \end{table}
 
@@ -398,13 +398,13 @@ The method is therefore the better choice whenever a missed over-edit costs less
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{figures/cost_curve.png}
-\caption{Cost per 1,000 changes against the ratio of miss cost to false-alarm cost, at 4.3\% prevalence. The near-flat curves are high-recall configurations paying a constant false-alarm bill; ours starts near zero and rises with the ratio. The two curves cross at $c_{\mathrm{FN}}/c_{\mathrm{FP}}=8.4\times$ at the point estimate ($1.9\times$ at the bound); below it our method is cheaper. The axis stops at 200, so our curve exits through the arrow at roughly $32\times$ rather than flattening.}
+\caption{False alarms per 1,000 changes (y-axis) against the ratio of miss cost to false-alarm cost, at 4.3\% prevalence. The near-flat curves are high-recall configurations paying a constant false-alarm bill; ours starts near zero and rises with the ratio. The two curves cross at $c_{\mathrm{FN}}/c_{\mathrm{FP}}=8.4\times$ at the point estimate ($1.9\times$ at the bound); below it our method is cheaper. The axis stops at 200, so our curve exits through the arrow at roughly $32\times$ rather than flattening.}
 \label{fig:cost}
 \end{figure}
 
 \subsubsection{Prevalence matters more than the balanced set}
 
-The 506-case set is balanced by construction; deployment prevalence is not. Our agent sample (Section~\ref{sec:threats}) holds 17 true or plausibly true violations in 395 edits across the three agent arms, 8 of them clean; we price the boundary at the exploratory 4.3\% (17/395); the clean rate (2\%) moves it to $18.5\times$ and the 0/86 Wilson bound to $1.9\times$, so the honest range is $1.9$--$18.5\times$. At 4.3\% precision is 100\% for ours and 44.9\% for L5-Qwen---0 and 53 false alarms per 1,000 changes. Figure~\ref{fig:pi} plots precision against $\pi$: ours is flat at 100\%, while the judges converge only as $\pi\to 1$. Flat is a point estimate: at the 0/86 Wilson bound (4.3\% false alarms) our precision at 4.3\% would be 51\%.
+The 506-case set is balanced by construction; deployment prevalence is not. Our agent sample (Section~\ref{sec:threats}) holds 17 true or plausibly true violations in 395 edits across the three agent arms, 8 of them clean; we price the boundary at the exploratory prevalence $\hat\pi=17/395=4.3\%$; the clean rate (2\%) moves it to $18.5\times$ and the 0/86 Wilson bound to $1.9\times$, so the honest range is $1.9$--$18.5\times$. At $\hat\pi$ precision is 100\% for ours and 44.9\% for L5-Qwen---0 and 53 false alarms per 1,000 changes. Figure~\ref{fig:pi} plots precision against $\pi$: ours is flat at 100\%, while the judges converge only as $\pi\to 1$. Flat is a point estimate: at the 0/86 Wilson bound $\bar f_{\max}=4.3\%$ our precision at $\hat\pi$ would be 51\%.
 
 \begin{figure}[htbp]
 \centering
@@ -434,7 +434,7 @@ The contracts themselves show the same ordering:
 \small
 \begin{tabular}{@{}l r r r r r@{}}
 \toprule
-configuration & active & mean allowed & windows & mean window & tol on $L$ \\
+configuration & active & mean allowed outputs & windowed entries & mean window (scans) & tol on $L$ (entries) \\
 \midrule
 ours & 86/96 & 2.27 & 31 (32.3\%) & 375.3 & 0 \\
 C4 (manual props) & 59/96 & 1.41 & 15 (15.6\%) & 197.8 & 0 \\
