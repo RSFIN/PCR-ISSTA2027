@@ -120,7 +120,7 @@ for key, lab, col in COST_SEL:
                  % (exit_x, pts[-1][1], exit_x, T + 13, col))
         s.append('<path d="M%.1f %d L%.1f %d L%.1f %d Z" fill="%s"/>'
                  % (exit_x, T + 4, exit_x - 4, T + 14, exit_x + 4, T + 14, col))
-# 本文与 L5-QW 交点 8.4
+# this work and L5-QW cross at 8.4
 x0 = xr(8.39)
 s.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#666" stroke-dasharray="4 3"/>' % (x0, T, x0, B))
 s.append('<text x="%.1f" y="%d" font-size="9.5" fill="#444">8.4x</text>' % (x0 + 4, T + 12))

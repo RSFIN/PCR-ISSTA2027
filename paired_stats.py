@@ -15,7 +15,7 @@
 产出
 ----
     eval/main_table.csv      配置 × (recall / FPR / UNDET / p50)
-    eval/mcnemar.csv         每个基线 vs 本文方法的配对检验 + Holm 校正
+    eval/mcnemar.csv         each baseline vs this method + Holm 校正
     eval/paired_detail.csv   逐用例的 2×2 明细（供复核）
 
 判定映射（唯一口径）
@@ -182,7 +182,7 @@ def summarize(cases, verdicts, incomplete_as="accept"):
 
 
 def mcnemar_pair(cases, ours, base, incomplete_as="accept"):
-    """本文方法 vs 一个基线：只算两边都给出确定判定的可评分用例。"""
+    """this method vs a baseline：只算两边都给出确定判定的可评分用例。"""
     b = c = n = 0
     detail = []
     for cid, case in cases.items():
@@ -295,7 +295,7 @@ def main():
     configs = {}
     ours = load_verdicts(args.ours)
     if not ours:
-        print(f"[FAIL] 读不到本文方法的判定：{args.ours}", file=sys.stderr)
+        print(f"[FAIL] cannot read this method verdicts：{args.ours}", file=sys.stderr)
         return 2
     configs[args.ours_name] = ours
 
@@ -370,7 +370,7 @@ def main():
             for cid, c in cases.items() if is_scored(c) and is_should_reject(c)}
     corr = {k: v for k, v in corr.items() if ours.get(k) not in ("UNDETERMINED", None)}
     lo, hi = cluster_bootstrap_ci(list(cases.values()), "spec", corr)
-    print(f"\n本文方法 recall 聚类 bootstrap 95% CI：[{lo:.1%}, {hi:.1%}]")
+    print(f"\nthis method recall cluster bootstrap 95% CI：[{lo:.1%}, {hi:.1%}]")
     print(f"-> {table_path}")
     return 0
 

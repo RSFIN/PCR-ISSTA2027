@@ -25,12 +25,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PY = sys.executable
 
-PACKAGES = {
-    "dispatch/package_A_static-and-verdict.zip":
-        "1483a9f97545be23c5e6b141141df0aff8110c15b8c923ccf9b504d526bf1b8f",
-    "dispatch/package_B_execution-and-formal.zip":
-        "4230cd14c453acb8466af0c2724fd3a4f7dc58becb8657d90864f4914a19f4ae",
-}
+PACKAGES = {}
 
 results = []
 

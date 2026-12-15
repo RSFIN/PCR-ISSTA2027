@@ -128,7 +128,7 @@ s.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.5" '
          'stroke-dasharray="6 4" opacity="0.75"/>' % (' '.join(d), RED))
 
 # 所有点
-COLOR = {'本文': RED, 'A组-LLM': BLUE, 'B组': GREY, '参考臂': PURPLE, 'A组': TEAL}
+COLOR = {'this work': RED, 'group A-LLM': BLUE, 'group B': GREY, 'reference': PURPLE, 'group A': TEAL}
 for c, m in MT.items():
     # 19 行全画：C2 与 C2-same 在 (FPR, recall) 上完全重合，视觉上仍是一个点
     f, r = float(m['fpr']), float(m['recall'])

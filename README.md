@@ -79,16 +79,11 @@ eval/                   verdict log, derived tables, figure and table generators
                           rq_stats.json            committed values the checks compare against
 
 paper/                  paper.tex, refs.bib, figures/ (five figures, SVG + PNG)
-dispatch/               the two packages handed to the independent review group,
-                        byte-identical to what they received (SHA-256 asserted)
 vendor/oscat/           OSCAT Basic, verbatim, with its own LICENSE
 ```
 
 `T3_ANNOTATION.md` documents the two-annotator κ; `PROBE.md` documents the
 verbatim-upstream probe (16 over-edits, 13 detected).
-
-`dispatch/` exists so that a reported verdict can be traced to a particular
-package build: `reproduce.py` verifies both archives byte for byte.
 
 `run_e1.py`, `run_e2a.py` and `run_e2b0.py` are the three follow-up experiments
 on whether magnitude can live on the licence (`E1_design.md` /
