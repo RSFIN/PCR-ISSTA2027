@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite the paper listed below."
-title: "Four Lessons from Building a Licence-Based Reviewer for PLC Change Orders"
+title: "Compiling Auditable Licences from Change Orders: Containment Checking for PLC Change Review"
 abstract: >-
   Artifact for a study that compiles PLC change orders into executable licences
   and decides whether a proposed patch stays inside them, with a 96-program
@@ -17,12 +17,10 @@ keywords:
   - over-editing
   - coding agents
 authors:
-  # TODO: replace with the author list at camera-ready. Kept anonymous while
-  # the paper is under double-blind review.
   - name: "Anonymous Author(s)"
 preferred-citation:
   type: conference-paper
-  title: "Four Lessons from Building a Licence-Based Reviewer for PLC Change Orders"
+  title: "Compiling Auditable Licences from Change Orders: Containment Checking for PLC Change Review"
   conference:
     name: "36th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA '27)"
     location: "Singapore"

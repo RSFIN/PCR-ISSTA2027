@@ -1,7 +1,7 @@
 # Licence-based review of PLC change orders
 
-Artifact and source tree for the paper *Four Lessons from Building a
-Licence-Based Reviewer for PLC Change Orders* (ISSTA 2027, under review).
+Artifact and source tree for the paper *Compiling Auditable Licences from
+Change Orders: Containment Checking for PLC Change Review* (ISSTA 2027).
 
 The tool compiles a PLC change order into an executable **licence**
 `(A, G, W, T)` — licensed outputs, guard, time window, magnitude tolerance —
