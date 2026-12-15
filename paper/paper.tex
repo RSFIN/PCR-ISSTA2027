@@ -368,7 +368,7 @@ On the (recall, FPR) plane the 19 rows leave three non-dominated points. Ours is
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/workpoint.png}
+\includegraphics[width=0.94\columnwidth]{figures/workpoint.png}
 \caption{Recall against false-alarm rate on the 246 over-edits and 272 controls (522 cases): the 18 configurations plus the reference arm, one point per row; C2 and C2-same (a duplicate run) coincide, so 18 positions are visible. The dashed line links the three non-dominated points. C4 and C5 activate only 59 and 44 of the 96 entries and stop at 68.3\%; C6 and C-SD reach $\sim$99\% only at a 30\% false-alarm rate.}
 \label{fig:workpoint}
 \end{figure}
@@ -398,7 +398,7 @@ The method is therefore the better choice whenever a missed over-edit costs less
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/cost_curve.png}
+\includegraphics[width=0.94\columnwidth]{figures/cost_curve.png}
 \caption{False alarms per 1,000 changes (y-axis) against the ratio of miss cost to false-alarm cost, at $\hat\pi=4.3\%$. The near-flat curves are high-recall configurations paying a constant false-alarm bill; ours starts near zero and rises with the ratio. The two curves cross at $c_{\mathrm{FN}}/c_{\mathrm{FP}}=8.4\times$ at the point estimate ($1.9\times$ at $\bar f_{\max}$); below it our method is cheaper. The axis stops at 200, so our curve exits through the arrow at roughly $32\times$ rather than flattening.}
 \label{fig:cost}
 \end{figure}
@@ -409,7 +409,7 @@ The 506-case set is balanced by construction; deployment prevalence is not. Our 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/pi_curve.png}
+\includegraphics[width=0.94\columnwidth]{figures/pi_curve.png}
 \caption{Precision as a function of the prevalence of true over-edits. Dots mark the exploratory rate $\hat\pi=4.3\%$ (17/395): 100\% for ours against 46\% (C7-AI), 45\% (L5-Qwen), 35\% (C-LS) and 12\% (C6). Our curve is flat because it raises no false alarms; every other curve rises monotonically with prevalence, most steeply at low prevalence.}
 \label{fig:pi}
 \end{figure}
@@ -455,11 +455,11 @@ Three quantities order the table, in a hierarchy. \textbf{Activation rate} separ
 
 \textbf{Not in the way we first thought.} We ran three pairs in which the change is held fixed and only the wording is degraded (object, condition and exception named or not); each arm is three models $\times$ ten samples against the same compiled licence. The violation rate did not move: 0/30 vs 0/30 for a timer constant, 0/30 vs 0/30 for a soft-start delay, 0/30 vs 1/30 for a same-branch variant of the interlock change: the clarified order authorises the automatic branch, the sibling outputs are held, and all 30 degraded-arm patches read it the same way. These are low-baseline pairs by design---their correct patch is nearly forced---so 0/30 bounds the effect at $\approx$11\% rather than proving a zero. The 29/30 pair is the complement: when the two orders authorise different branches, the model follows each literally. The one apparent 6/6 $\to$ 0/10 pair is not a clarity contrast: its two orders authorise different branches (manual vs automatic), models follow each literally, and the licence flags the out-of-guard reading (29/30 vs 0/30). What the study bounds is narrower than a lever: wording selects \emph{which} reading the model implements, and the licence decides whether that reading is in scope. The residual failure under clear orders still has a nameable shape (bypass-key substitution), and 20 of 123 samples under-license; that is a property of the change, not of the wording.
 
-\subsection{What the evaluation establishes, and what it does not}
+\subsection{What the evaluation establishes}
 
 \textbf{Establishes}: a zero-false-alarm operating point at 85.4\% recall (92.3\% on the claim layer), reproducible at zero API cost; a three-point Pareto frontier over the 19 rows with an 8.4$\times$ ($1.9$--$18.5\times$) cost boundary; and the mechanism---engine coverage sets the activation ceiling, contract tightness the position among fully activated rows.
 
-\textbf{Does not establish} superior accuracy: L5-Qwen is better on the balanced set (97.0\% vs 92.9\%, Holm $p=9.2\mathrm{e}{-03}$), and C-LS is nominally higher (95.2\%, $p=0.16$) but not significant; the abstract does not claim otherwise. Nor an independent human baseline: the A1 and L6 sets have one AI-assisted annotator each, so L6 (26/30) is a single-reviewer reference point. The C5 and C7 acceptance caveats are stated in Section~\ref{sec:threats}.
+
 
 \section{Threats to Validity}
 \label{sec:threats}
@@ -505,21 +505,17 @@ Four earlier claims are retired: C7's 150/145 acceptance counts (released: 179 \
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{Two findings, and what the interviews add}
+\subsection{What the interviews add}
 
-Two findings are argued where the evidence is: the lower bound rejects but does not detect (96/96, 75/80; Section~5.5), and wording selects the reading rather than the rate (Section~\ref{sec:rq4}). What the interviews add is the shape of the gap.
+The interviews give the human shape of the gap that Sections~5.5 and~\ref{sec:rq4} measure. Both engineers named the object first, then---asked which item causes trouble---switched to the boundary: eight of ten unclear orders were unclear about the object, but what they most wanted written down was what must not be touched. The other supplied the rework: while changing a delay, an alarm output was edited with it, caught only at the trial run. The field cost sits in the item asked last, which is why our template makes ``must not change'' a required field checked first.
 
-The interviews give the human shape of the same gap. Both engineers named the object first, then---asked which item causes trouble---switched to the boundary: eight of ten unclear orders were unclear about the object, but what they most wanted written down was what must not be touched. The other supplied the rework: while changing a delay, an alarm output was edited with it, caught only at the trial run. The field cost sits in the item asked last, which is why our template makes ``must not change'' a required field checked first.
 
-Both also failed on notation: neither could turn a window in scans into a time without the scan period, so one clause means 500\,ms at a 10\,ms cycle and 2\,s at 40\,ms---which is why the display carries both units.
 
 \textbf{Event-window contracts are worse for a nameable reason.} The 70.5\% on edge contracts is not a window failure: all 23 trigger-contract misses have a difference run outside the requirement's band (19 on the longest, 4 only on a shorter one), so what the licence lacks is the magnitude dimension, not a tighter window. Enforcing it buys 11 detections for 24 false alarms (25\% of the 96 controls)---24 of the 31 banded correct implementations, were the band on the licence. The 23 split as 11 net detections (Contained$\to$Violated) and 12 re-attributed rejections (Incomplete$\to$Violated, already rejected); only the 11 are new, so magnitude stays on the requirement side.
 
 \subsection{Using, and designing for, a work point}
 
-A detector of this kind is a \emph{gate}, not a judge: it blocks out-of-scope changes with an auditable reason code, but cannot say whether a change is \emph{good}. The human signature remains the authority~\citep{sadowski2018}.
-
-The zero-false-alarm point is a choice, not a superiority claim: at 8.4$\times$ (1.9--18.5$\times$ over the uncertainty) a false alarm costs one review slot, and where misses are catastrophic the judge's 5\% step is rational. The first design decision is licence width, not the engine: activation sets the ceiling, then window coverage and licensed-output width set the false-alarm rate (2.27 $\to$ 0\%, 2.08 $\to$ 2.2\%, 1.73 $\to$ 5.1\%). The strongest LLM judge is no straw man---97.0\% against our 92.9\%---but it returns a verdict, not a licence a human can read, diff and version; C7-AI shows the boundary is movable.
+The zero-false-alarm point is a choice: at 8.4$\times$ (1.9--18.5$\times$) a false alarm costs one review slot, and where misses are catastrophic the judge's 5\% step is rational. Licence width is the first design decision: activation sets the ceiling, then coverage and width set the false-alarm rate (2.27 $\to$ 0\%, 2.08 $\to$ 2.2\%, 1.73 $\to$ 5.1\%). The strongest LLM judge (97.0\% vs 92.9\%) returns a verdict, not a licence a human can read, diff and version.
 
 \section{Related Work}
 \label{sec:related}
@@ -528,24 +524,24 @@ Four tool families are routinely applied to a PLC change. Each answers a differe
 
 \subsection{Behavioural diffing and regression testing}
 
-Differential testing treats any disagreement between two implementations of the same intent as a fault~\citep{differential}, and regression test selection keeps only tests that can expose a change~\citep{rts}; both answer \emph{did behaviour change}, and stop at behavioural equality. Change distilling recovers edit operations~\citep{changedistiller}, refactoring miners identify behaviour-preserving edits~\citep{refactoringminer}, and SemaDiff decides from generated tests whether a commit preserved behaviour~\citep{semadiff}---all answer whether behaviour changed, not whether it was allowed.
+Differential testing treats any disagreement between two implementations of the same intent as a fault~\citep{differential}, and regression test selection keeps only tests that can expose a change~\citep{rts}; both answer \emph{did behaviour change}, and stop at behavioural equality. SemaDiff decides from generated tests whether a commit preserved behaviour~\citep{semadiff}---all answer whether behaviour changed, not whether it was allowed.
 
-Two neighbours decide a relation, not a fact. Translation validation checks each transformation against its source~\citep{pnueli1998}, and regression verification proves equivalence of successive versions, optionally conditioned on a user-supplied guard~\citep{godlin2009}. That guard is the ancestor of our $G$, but it is written by the user where ours is compiled from the order, and the relation is equality where ours is containment; taking the work order as the unit is what makes $G$ compilable at all.
+Two neighbours decide a relation, not a fact. Translation validation checks each transformation against its source~\citep{pnueli1998}, and regression verification proves equivalence of successive versions under a user-supplied guard~\citep{godlin2009}. That guard is the ancestor of our $G$, but it is user-written where ours is compiled from the order, and equality where ours is containment.
 
 \subsection{Formal verification for PLC}
 
-Bounded model checking reaches PLC code through CBMC and ESBMC~\citep{cbmc,esbmc}, and PLCverif puts it into an industrial workflow~\citep{plcverif}. These engines answer whether code is correct against a specification, and they are reliable; the bottleneck is writing it. The bottleneck is writing the specification; ours is compiled from the order, and unlike inferred properties~\citep{daikon}, it carries a notion of permission. PLC programs are governed by IEC 61131-3~\citep{iec61131}, and change management is organised around work orders, version control and sign-off~\citep{vogelheuser2015}; the order is read by humans, not executed---we make it executable as a licence, judging containment, not quality.
+Bounded model checking reaches PLC code through CBMC/ESBMC~\citep{cbmc,esbmc}, and PLCverif puts it into an industrial workflow~\citep{plcverif}; these engines are reliable, but the bottleneck is writing the specification. The bottleneck is writing the specification; ours is compiled from the order, and unlike inferred properties~\citep{daikon}, it carries a notion of permission. PLC programs are governed by IEC 61131-3~\citep{iec61131}, and change management is organised around work orders, version control and sign-off~\citep{vogelheuser2015}; the order is read by humans, not executed---we make it executable as a licence, judging containment, not quality.
 
-\subsection{Static analysis and rule-based review}
+\subsection{Static analysis and rule-based review}\label{sec:static}
 
-Static rule mining answers \emph{does the change match rules inferred from code}: deviance-based bug finding flags code that contradicts beliefs inferred from a large code base~\citep{engler2001}, and PR-Miner reports violations of mined programming rules~\citep{prminer}. They scale without execution, but cannot see timing- or window-shaped over-edits: a timer moved by 20\,ms leaves every syntactic rule satisfied; C1a and C2 measure that family. C-LS is different: a two-stage LLM static review reads the order text, so it can see the move, but without a compiled licence it reports any write to a mentioned output---99.6\% recall at 8.5\% false alarms. The 14-point gap to our engine is the guard/window semantics, and it is what buys the zero-false-alarm point.
+Static rule mining answers \emph{does the change match rules inferred from code}: deviance-based bug finding flags code that contradicts beliefs mined from a large code base~\citep{engler2001}, and PR-Miner reports violations of mined rules~\citep{prminer}. It scales without execution but cannot see timing- or window-shaped over-edits: a timer moved by 20\,ms leaves every rule satisfied; C1a and C2 measure that family. C-LS, a two-stage LLM static review, reads the order text and so sees the move, but without a licence reports any write to a mentioned output---99.6\% recall at 8.5\% false alarms; the 14-point gap is the guard/window semantics.
 
-\subsection{LLM-based review and coding agents}
+\subsection{LLM-based review and coding agents}\label{sec:llm}
 
-LLM review and repair agents answer \emph{does it look right}: they have improved rapidly~\citep{codereviewer,swebench}, edit repositories end to end~\citep{sweagent}, and routinely make unrequested edits~\citep{logrem}. Our L5 configurations instantiate the family across three models and two prompts. They reach 98.8--100\% recall at 90.5--97.0\% accuracy (per judge in the artefact), but without a licence they buy it with false alarms. The closest concurrent work shares our instrument but not our question~\citep{cyclebench}: its unit is a generated program, ours a change order and a licence.
+LLM review and repair agents answer \emph{does it look right}: they have improved rapidly~\citep{codereviewer,swebench}, edit repositories end to end~\citep{sweagent}, and routinely make unrequested edits~\citep{logrem}. Our L5 configurations span three models and two prompts; they reach 98.8--100\% recall at 90.5--97.0\% accuracy, but buy it with false alarms.
 
 
-\section*{Data Availability}\label{sec:data}
+\label{sec:endbody}\section*{Data Availability}\label{sec:data}
 
 An anonymised artefact accompanies this submission as anonymous supplementary
 material. It contains the 96-program corpus (for each program: the change

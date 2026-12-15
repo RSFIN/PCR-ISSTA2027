@@ -51,7 +51,7 @@
 ## 篇幅
 
 模板注释：**18 pages incl. appendix, excluding Data Availability and references**。
-当前 body 止 **p18**；Data Availability 与参考文献在 p19（不计入）。0 Overfull、0 undefined、38 引用。
+当前正文末尾在 **p18**（用 `sec:endbody` 标签核过）；Data Availability 与参考文献在 p19（官方明确不计入）。0 Overfull、0 undefined、35 引用。
 
 ## 未改
 
